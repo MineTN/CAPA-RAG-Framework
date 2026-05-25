@@ -248,18 +248,18 @@ class RAGApp:
 
         # ── Settings Frame ────────────────────────────────────────────────────
         settings_frame = tk.LabelFrame(
-            main_frame, text="⚙️ Sistem Ayarları", font=("Arial", 12, "bold"),
+            main_frame, text="⚙️ System Settings", font=("Arial", 12, "bold"),
             bg=BG_FRAME, fg=FG_TEXT, padx=15, pady=15,
         )
         settings_frame.pack(fill=tk.X, pady=(0, 15))
         settings_frame.columnconfigure(1, weight=1)
 
-        self.create_path_selector(settings_frame, "🗄️ ChromaDB Yolu:", self.db_path, self.browse_db, 0)
+        self.create_path_selector(settings_frame, "🗄️ ChromaDB Path:", self.db_path, self.browse_db, 0)
 
-        tk.Label(settings_frame, text="📁 DB Seç:", bg=BG_FRAME, fg=FG_TEXT, font=("Arial", 10)).grid(row=0, column=2, sticky="w", padx=10)
+        tk.Label(settings_frame, text="📁 Select DB:", bg=BG_FRAME, fg=FG_TEXT, font=("Arial", 10)).grid(row=0, column=2, sticky="w", padx=10)
         self.db_selector = ttk.Combobox(settings_frame, textvariable=self.current_db_path, state="readonly", width=50)
         self.db_selector.grid(row=0, column=3, sticky="ew", padx=5)
-        tk.Button(settings_frame, text="🔄 Yenile", command=self.refresh_db_list, bg=COL_BLUE, fg=FG_TEXT, font=("Arial", 10), relief=tk.FLAT, cursor="hand2").grid(row=0, column=4)
+        tk.Button(settings_frame, text="🔄 Refresh", command=self.refresh_db_list, bg=COL_BLUE, fg=FG_TEXT, font=("Arial", 10), relief=tk.FLAT, cursor="hand2").grid(row=0, column=4)
 
         self.create_path_selector(settings_frame, "🔎 Embedding Model:", self.embed_path, self.browse_embed_model, 1)
 
@@ -267,7 +267,7 @@ class RAGApp:
         self.collection_selector = ttk.Combobox(settings_frame, state="readonly", width=50)
         self.collection_selector.grid(row=1, column=3, sticky="ew", padx=5)
         self.collection_selector.bind("<<ComboboxSelected>>", self.refresh_collections)
-        tk.Button(settings_frame, text="🔄 Yenile", command=lambda: self.refresh_collections(), bg=COL_BLUE, fg=FG_TEXT, font=("Arial", 10), relief=tk.FLAT, cursor="hand2").grid(row=1, column=4)
+        tk.Button(settings_frame, text="🔄 Refresh", command=lambda: self.refresh_collections(), bg=COL_BLUE, fg=FG_TEXT, font=("Arial", 10), relief=tk.FLAT, cursor="hand2").grid(row=1, column=4)
 
         tk.Label(settings_frame, text="🌐 LM Studio URL:", bg=BG_FRAME, fg=FG_TEXT, font=("Arial", 10)).grid(row=2, column=0, sticky="w", pady=8, padx=(0, 10))
         tk.Entry(settings_frame, textvariable=self.server_url, width=60, bg=BG_ENTRY, fg=FG_TEXT, insertbackground=FG_TEXT, font=("Consolas", 10)).grid(row=2, column=1, sticky="ew", padx=(0, 10))
@@ -275,16 +275,16 @@ class RAGApp:
         tk.Label(settings_frame, text="🤖 LLM Model:", bg=BG_FRAME, fg=FG_TEXT, font=("Arial", 10)).grid(row=3, column=0, sticky="w", pady=8, padx=(0, 10))
         self.model_entry = tk.Entry(settings_frame, textvariable=self.model_name, width=60, bg=BG_ENTRY, fg=FG_TEXT, insertbackground=FG_TEXT, font=("Consolas", 10))
         self.model_entry.grid(row=3, column=1, sticky="ew", padx=(0, 10))
-        tk.Button(settings_frame, text="🔄 Modelleri Güncelle", command=self.update_models, bg=COL_BLUE, fg=FG_TEXT, font=("Arial", 10), relief=tk.FLAT, cursor="hand2").grid(row=3, column=2, padx=(5, 0))
+        tk.Button(settings_frame, text="🔄 Update Models", command=self.update_models, bg=COL_BLUE, fg=FG_TEXT, font=("Arial", 10), relief=tk.FLAT, cursor="hand2").grid(row=3, column=2, padx=(5, 0))
 
         context_frame = tk.Frame(settings_frame, bg=BG_FRAME)
         context_frame.grid(row=4, column=0, columnspan=2, sticky="w", pady=8)
-        tk.Label(context_frame, text="📊 Maks. Bağlam:", bg=BG_FRAME, fg=FG_TEXT, font=("Arial", 10)).pack(side=tk.LEFT)
+        tk.Label(context_frame, text="📊 Max Context:", bg=BG_FRAME, fg=FG_TEXT, font=("Arial", 10)).pack(side=tk.LEFT)
         tk.Entry(context_frame, textvariable=self.max_contexts, width=8, bg=BG_ENTRY, fg=FG_TEXT, insertbackground=FG_TEXT, font=("Consolas", 10)).pack(side=tk.LEFT, padx=(5, 20))
         tk.Label(context_frame, text="⚖️ Relevance (λ):", bg=BG_FRAME, fg=FG_TEXT, font=("Arial", 10)).pack(side=tk.LEFT)
         tk.Entry(context_frame, textvariable=self.relevance_lambda, width=8, bg=BG_ENTRY, fg=FG_TEXT, insertbackground=FG_TEXT, font=("Consolas", 10)).pack(side=tk.LEFT, padx=(5, 0))
 
-        tk.Label(settings_frame, text="🔍 Aday Bağlam (Top-K):", bg=BG_FRAME, fg=FG_TEXT, font=("Arial", 10)).grid(row=5, column=0, sticky="w", pady=8, padx=(0, 10))
+        tk.Label(settings_frame, text="🔍 Candidate Pool (Top-K):", bg=BG_FRAME, fg=FG_TEXT, font=("Arial", 10)).grid(row=5, column=0, sticky="w", pady=8, padx=(0, 10))
         tk.Entry(settings_frame, textvariable=self.similarity_top_k, width=8, bg=BG_ENTRY, fg=FG_TEXT, insertbackground=FG_TEXT, font=("Consolas", 10)).grid(row=5, column=1, sticky="w")
 
         # ── Retrieval mode + Filters ──────────────────────────────────────────
@@ -302,7 +302,7 @@ class RAGApp:
         tk.Label(mode_row, text="BM25:", bg=BG_FRAME, fg=COL_CYAN, font=("Arial", 9)).pack(side=tk.LEFT)
         tk.Scale(mode_row, from_=0.1, to=0.9, orient=tk.HORIZONTAL, variable=self.bm25_weight, resolution=0.1, length=120, bg=BG_FRAME, fg=FG_TEXT, troughcolor=BG_ENTRY, activebackground=COL_BLUE, sliderlength=15).pack(side=tk.LEFT, padx=(2, 0))
 
-        filters_frame = tk.LabelFrame(combined_frame, text="🔍 CAPA Filtreleri", font=("Arial", 10, "bold"), bg=BG_FRAME, fg=FG_TEXT, padx=10, pady=8)
+        filters_frame = tk.LabelFrame(combined_frame, text="🔍 CAPA Filters", font=("Arial", 10, "bold"), bg=BG_FRAME, fg=FG_TEXT, padx=10, pady=8)
         filters_frame.grid(row=0, column=1, sticky="nsew", padx=(5, 0))
         fg = tk.Frame(filters_frame, bg=BG_FRAME)
         fg.pack(fill=tk.X)
@@ -320,11 +320,11 @@ class RAGApp:
         ttk.Entry(fg, textvariable=self.age_filter, width=8).grid(row=1, column=5, padx=3, pady=(5, 0))
         btn_row = tk.Frame(filters_frame, bg=BG_FRAME)
         btn_row.pack(fill=tk.X, pady=(8, 0))
-        tk.Button(btn_row, text="🗑️ Filtreleri Temizle", command=self.clear_filters, bg=COL_RED, fg=FG_TEXT, font=("Arial", 10, "bold"), padx=12, pady=4, relief=tk.FLAT, cursor="hand2").pack(side=tk.LEFT, padx=(0, 8))
-        tk.Button(btn_row, text="⚙️ Config Yükle", command=self.load_capa_config, bg=COL_BLUE, fg=FG_TEXT, font=("Arial", 10, "bold"), padx=12, pady=4, relief=tk.FLAT, cursor="hand2").pack(side=tk.LEFT)
+        tk.Button(btn_row, text="🗑️ Clear Filters", command=self.clear_filters, bg=COL_RED, fg=FG_TEXT, font=("Arial", 10, "bold"), padx=12, pady=4, relief=tk.FLAT, cursor="hand2").pack(side=tk.LEFT, padx=(0, 8))
+        tk.Button(btn_row, text="⚙️ Load Config", command=self.load_capa_config, bg=COL_BLUE, fg=FG_TEXT, font=("Arial", 10, "bold"), padx=12, pady=4, relief=tk.FLAT, cursor="hand2").pack(side=tk.LEFT)
 
         # ── Query Frame ───────────────────────────────────────────────────────
-        query_frame = tk.LabelFrame(main_frame, text="❓ Sorgu Girişi", font=("Arial", 12, "bold"), bg=BG_FRAME, fg=FG_TEXT, padx=15, pady=8)
+        query_frame = tk.LabelFrame(main_frame, text="❓ Query Input", font=("Arial", 12, "bold"), bg=BG_FRAME, fg=FG_TEXT, padx=15, pady=8)
         query_frame.pack(fill=tk.X, pady=(0, 15))
 
         self.query_box = scrolledtext.ScrolledText(query_frame, height=3, width=80, bg=BG_ENTRY, fg=FG_TEXT, insertbackground=FG_TEXT, font=("Arial", 11), wrap=tk.WORD)
@@ -333,10 +333,10 @@ class RAGApp:
         button_frame = tk.Frame(query_frame, bg=BG_FRAME)
         button_frame.pack(fill=tk.X)
 
-        self.start_button = self._make_btn(button_frame, "🚀 Aramayı Başlat", self.run_query, COL_BLUE)
+        self.start_button = self._make_btn(button_frame, "🚀 Start Search", self.run_query, COL_BLUE)
         self.start_button.pack(side=tk.LEFT, padx=(0, 5))
 
-        self.cancel_button = self._make_btn(button_frame, "⏹ İptal", self.cancel_query, COL_RED)
+        self.cancel_button = self._make_btn(button_frame, "⏹ Cancel", self.cancel_query, COL_RED)
         self.cancel_button.pack(side=tk.LEFT, padx=(0, 5))
         self.cancel_button.config(state=tk.DISABLED)
 
@@ -344,7 +344,7 @@ class RAGApp:
         self.cross_pattern_button.pack(side=tk.LEFT, padx=(0, 5))
         self.cross_pattern_button.config(state=tk.DISABLED)
 
-        self.export_button = self._make_btn(button_frame, "📥 Excel'e Aktar", self.export_results, COL_ORANGE)
+        self.export_button = self._make_btn(button_frame, "📥 Export to Excel", self.export_results, COL_ORANGE)
         self.export_button.pack(side=tk.LEFT, padx=(0, 5))
         self.export_button.config(state=tk.DISABLED)
 
@@ -362,13 +362,13 @@ class RAGApp:
         self.metadata_box.pack(fill=tk.X, pady=(5, 0))
 
         # ── Results Frame ─────────────────────────────────────────────────────
-        results_frame = tk.LabelFrame(main_frame, text="📋 Sorgu Sonuçları", font=("Arial", 12, "bold"), bg=BG_FRAME, fg=FG_TEXT, padx=15, pady=8)
+        results_frame = tk.LabelFrame(main_frame, text="📋 Query Results", font=("Arial", 12, "bold"), bg=BG_FRAME, fg=FG_TEXT, padx=15, pady=8)
         results_frame.pack(fill=tk.BOTH, expand=True, pady=(0, 15))
         self.response_box = scrolledtext.ScrolledText(results_frame, height=25, bg=BG_ENTRY, fg=FG_TEXT, insertbackground=FG_TEXT, font=("Arial", 10), wrap=tk.WORD)
         self.response_box.pack(fill=tk.BOTH, expand=True, pady=(5, 0))
 
         # ── Debug Frame ───────────────────────────────────────────────────────
-        debug_frame = tk.LabelFrame(main_frame, text="🔧 İşlem Logları", font=("Arial", 12, "bold"), bg=BG_FRAME, fg=FG_TEXT, padx=15, pady=8)
+        debug_frame = tk.LabelFrame(main_frame, text="🔧 Process Logs", font=("Arial", 12, "bold"), bg=BG_FRAME, fg=FG_TEXT, padx=15, pady=8)
         debug_frame.pack(fill=tk.X)
         self.debug_box = scrolledtext.ScrolledText(debug_frame, height=5, bg=BG_ENTRY, fg=FG_GRAY, insertbackground=FG_TEXT, font=("Consolas", 9), wrap=tk.WORD)
         self.debug_box.pack(fill=tk.X, pady=(5, 0))
@@ -393,19 +393,19 @@ class RAGApp:
     # ──────────────────────────────────────────────────────────────────────────
 
     def browse_db(self):
-        p = filedialog.askdirectory(title="ChromaDB Klasörünü Seçin", initialdir="./chroma_db")
+        p = filedialog.askdirectory(title="Select ChromaDB folder", initialdir="./chroma_db")
         if p:
             self.db_path.set(p)
             self._embed_model = None
-            self.log(f"📁 ChromaDB yolu güncellendi: {p}")
+            self.log(f"📁 ChromaDB path updated: {p}")
             self.refresh_db_list()
 
     def browse_embed_model(self):
-        p = filedialog.askdirectory(title="Embedding Model Klasörünü Seçin", initialdir="./models")
+        p = filedialog.askdirectory(title="Select Embedding Model folder", initialdir="./models")
         if p:
             self.embed_path.set(p)
             self._embed_model = None
-            self.log(f"🔎 Embedding model yolu güncellendi: {p}")
+            self.log(f"🔎 Embedding model path updated: {p}")
 
     def update_models(self):
         """Fetch available models from LM Studio and ask before switching."""
@@ -414,25 +414,25 @@ class RAGApp:
             resp = requests.get(base + "/v1/models", timeout=10)
             if resp.status_code == 200:
                 available = [m.get("id", "") for m in resp.json().get("data", [])]
-                self.log(f"Mevcut modeller: {available}")
+                self.log(f"Available models: {available}")
                 if available:
                     current = self.model_name.get()
                     if current not in available:
                         answer = messagebox.askyesno(
-                            "Model Bulunamadı",
-                            f"'{current}' mevcut değil.\nİlk mevcut modeli kullanmak ister misiniz?\n→ '{available[0]}'",
+                            "Model Not Found",
+                            f"'{current}' is not available.\nUse the first available model instead?\n→ '{available[0]}'",
                         )
                         if answer:
                             self.model_name.set(available[0])
-                            self.log(f"Model güncellendi: {available[0]}")
+                            self.log(f"Model updated: {available[0]}")
                     else:
-                        self.log(f"Model zaten aktif: {current}")
+                        self.log(f"Model already active: {current}")
                 else:
-                    self.log("⚠️ Hiçbir model bulunamadı")
+                    self.log("⚠️ No models found")
             else:
-                self.log(f"Model listesi alınamadı: {resp.status_code}")
+                self.log(f"Could not fetch model list: {resp.status_code}")
         except Exception as e:
-            self.log(f"Model güncelleme hatası: {e}")
+            self.log(f"Model update error: {e}")
 
     # ──────────────────────────────────────────────────────────────────────────
     # Thread-safe UI helpers
@@ -480,15 +480,15 @@ class RAGApp:
         try:
             config_path = self.capa_config_path.get()
             if not Path(config_path).exists():
-                self.log(f"⚠️ Config dosyası bulunamadı: {config_path}")
+                self.log(f"⚠️ Config file not found: {config_path}")
                 return
             with open(config_path, "r", encoding="utf-8") as f:
                 self.capa_config = json.load(f)
-            self.log(f"✅ CAPA config yüklendi: {config_path}")
+            self.log(f"✅ CAPA config loaded: {config_path}")
             self.log(f"   Vector targets: {self.capa_config.get('vector_targets', [])}")
             self.update_filter_options()
         except Exception as e:
-            self.log(f"❌ Config yükleme hatası: {e}")
+            self.log(f"❌ Config load error: {e}")
 
     def update_filter_options(self):
         pass  # placeholder for dynamic filter population
@@ -540,9 +540,9 @@ class RAGApp:
 
     def ensure_embed_model(self):
         if self._embed_model is None:
-            self.log("🔎 Embedding modeli yükleniyor...")
+            self.log("🔎 Loading embedding model...")
             self._embed_model = HuggingFaceEmbedding(model_name=self.embed_path.get())
-            self.log("✅ Embedding modeli yüklendi")
+            self.log("✅ Embedding model loaded")
         return self._embed_model
 
     # ──────────────────────────────────────────────────────────────────────────
@@ -571,7 +571,7 @@ class RAGApp:
                 packed.append(ctx)
                 current_tokens += ctx_tokens
             else:
-                self.log(f"⚠️ Token limit: {len(packed)} bağlam kullanılacak")
+                self.log(f"⚠️ Token limit: {len(packed)} contexts will be used")
                 break
         return packed
 
@@ -585,7 +585,7 @@ class RAGApp:
     def create_smart_summary(self, text: str, field_name: str) -> str:
         if not text or not isinstance(text, str):
             return str(text) if text else ""
-        stopwords = {"the", "ve", "bir", "bu", "şu", "veya", "ile", "için", "and", "or", "but", "a", "an"}
+        stopwords = {"the", "a", "an", "and", "or", "but", "of", "to", "in", "on", "with", "for", "as", "by"}
         words = text.lower().split()
         important = [w for w in words if w not in stopwords and len(w) > 3]
         if field_name == "root_cause":
@@ -609,16 +609,15 @@ class RAGApp:
             "corrective": "corrective_action", "preventive": "preventive_action",
             "verification": "verification_results", "problem_description": "problem_description",
             "root cause": "root_cause", "corrective action": "corrective_action",
-            "kök neden": "root_cause", "düzeltici aksiyon": "corrective_action",
-            "önleyici aksiyon": "preventive_action",
+            "preventive action": "preventive_action",
         }
         detected_field = None
         search_terms = query
         patterns = [
-            r"(\w+)(?:'da|'de|da|de|alanında|alaninda)\s+(.+?)(?:\s+ara|$)",
-            r"(.+?)\s+içinde\s+(.+?)(?:\s+ara|$)",
-            r"(\w+)\s+alanında\s+(.+)",
-            r"(\w+)'da\s+(.+)",
+            r"in\s+(\w+)\s+field[:\s]+(.+?)(?:\s+search|$)",
+            r"(.+?)\s+inside\s+(.+?)(?:\s+search|$)",
+            r"(\w+)\s+field[:\s]+(.+)",
+            r"search\s+(\w+)\s+for\s+(.+)",
         ]
         for pattern in patterns:
             match = re.search(pattern, query_lower)
@@ -628,12 +627,12 @@ class RAGApp:
                 for key, field in field_patterns.items():
                     if key in field_hint and field in vector_targets:
                         detected_field = field
-                        self.log(f"🎯 Alan tespit edildi: '{field}'")
+                        self.log(f"🎯 Field detected: '{field}'")
                         break
                 if detected_field:
                     break
         if not detected_field:
-            self.log("ℹ️ Alan belirtilmedi, genel arama yapılacak")
+            self.log("ℹ️ Field not specified; using general search")
         return {
             "target_field": detected_field,
             "search_terms": search_terms,
@@ -646,7 +645,7 @@ class RAGApp:
         nodes = retriever.retrieve(query_info["search_terms"])
         target_field = query_info["target_field"]
         if target_field:
-            self.log(f"🎯 Alan bazlı önceliklendirme: {target_field}")
+            self.log(f"🎯 Field-based prioritisation: {target_field}")
             for node in nodes:
                 meta = self.extract_metadata(node)
                 text = safe_get_text_from_node(node)
@@ -662,7 +661,7 @@ class RAGApp:
         if not target_field:
             return nodes
         filtered = [n for n in nodes if str(self.extract_metadata(n).get(target_field, "")).strip()]
-        self.log(f"🔍 Alan filtresi: {len(nodes)} → {len(filtered)} node")
+        self.log(f"🔍 Field filter: {len(nodes)} → {len(filtered)} node")
         return filtered
 
     def _apply_capa_filters(self, nodes: List) -> List:
@@ -699,16 +698,16 @@ class RAGApp:
 
     def cancel_query(self):
         self._cancel_requested = True
-        self.log("⏹ İptal isteği gönderildi...")
+        self.log("⏹ Cancel request sent...")
         self.cancel_button.config(state=tk.DISABLED)
 
     def run_query(self):
         q = self.query_box.get("1.0", tk.END).strip()
         if not q:
-            messagebox.showerror("Hata", "Lütfen sorgu giriniz.")
+            messagebox.showerror("Error", "Please enter a query.")
             return
 
-        self.start_button.config(state=tk.DISABLED, text="🔄 İşleniyor...")
+        self.start_button.config(state=tk.DISABLED, text="🔄 Processing...")
         self.cancel_button.config(state=tk.NORMAL)
         self.cross_pattern_button.config(state=tk.DISABLED)
         self.export_button.config(state=tk.DISABLED)
@@ -734,10 +733,10 @@ class RAGApp:
 
             mode = self.retrieval_mode.get()
             self.log(f"🔬 Retrieval Mode: {mode.upper()}")
-            self.root.after(0, self._set_progress, 5, "Model yükleniyor...")
+            self.root.after(0, self._set_progress, 5, "Loading model...")
 
             if query_info["use_field_filtering"]:
-                header = f"🎯 Alan Bazlı Arama: {query_info['target_field']}\n🔍 Terimler: {query_info['search_terms']}\n"
+                header = f"🎯 Alan Bazlı Arama: {query_info['target_field']}\n🔍 Terms: {query_info['search_terms']}\n"
             else:
                 header = f"🔍 Genel Arama: {q}\n"
             header += f"🔬 Mode: {mode.upper()}\n{'='*60}\n\n"
@@ -752,7 +751,7 @@ class RAGApp:
             if self.repeated_filter.get():        filters_used.append(f"Repeated: {self.repeated_filter.get()}")
             if self.age_filter.get() > 0:         filters_used.append(f"Max Age: {self.age_filter.get()}d")
             if filters_used:
-                self.log(f"🔍 Aktif filtreler: {', '.join(filters_used)}")
+                self.log(f"🔍 Active filters: {', '.join(filters_used)}")
 
             embed_model = self.ensure_embed_model()
             if self._cancel_requested:
@@ -762,24 +761,24 @@ class RAGApp:
             db_path = self.current_db_path.get()
             selected_coll = self.collection_selector.get() or "rag_collection"
             self.log(f"🗄️ ChromaDB: {db_path} / {selected_coll}")
-            self.root.after(0, self._set_progress, 15, "DB bağlantısı...")
+            self.root.after(0, self._set_progress, 15, "DB connection...")
 
             client = chromadb.PersistentClient(path=db_path)
             coll = client.get_or_create_collection(selected_coll)
-            self.log(f"📊 Koleksiyon boyutu: {coll.count()}")
+            self.log(f"📊 Collection size: {coll.count()}")
             if coll.count() == 0:
-                self.root.after(0, lambda: messagebox.showerror("Hata", f"{selected_coll} koleksiyonu boş."))
+                self.root.after(0, lambda: messagebox.showerror("Error", f"{selected_coll} collection is empty."))
                 return
 
             vector_store = ChromaVectorStore(chroma_collection=coll)
             storage_ctx = StorageContext.from_defaults(vector_store=vector_store, persist_dir=db_path)
-            self.log("📇 Index yükleniyor...")
+            self.log("📇 Loading index...")
             try:
                 index = load_index_from_storage(storage_ctx, embed_model=embed_model)
-                self.log("✅ Index storage'dan yüklendi")
+                self.log("✅ Index loaded from storage")
             except Exception:
                 index = VectorStoreIndex.from_vector_store(vector_store, embed_model=embed_model)
-                self.log("⚠️ Index vector store'dan oluşturuldu")
+                self.log("⚠️ Index built from vector store")
 
             if self._cancel_requested:
                 return
@@ -862,12 +861,12 @@ class RAGApp:
                         self.log(f"✅ BM25: {len(bm25_candidates)} candidate")
                     else:
                         if mode == "bm25":
-                            self.log("❌ BM25 docstore boş — dense'e geçiliyor")
+                            self.log("❌ BM25 docstore empty — falling back to dense")
                             mode = "dense"
                         else:
-                            self.log("➖ BM25 atlandı (docstore boş)")
+                            self.log("➖ BM25 skipped (docstore empty)")
                 except Exception as e:
-                    self.log(f"⚠️ BM25 hatası (atlandı): {str(e)[:100]}")
+                    self.log(f"⚠️ BM25 error (skipped): {str(e)[:100]}")
 
             if self._cancel_requested:
                 return
@@ -889,21 +888,21 @@ class RAGApp:
                     if len(candidates) >= top_k:
                         break
 
-            self.log(f"📊 Toplam benzersiz aday: {len(candidates)}")
+            self.log(f"📊 Total unique candidates: {len(candidates)}")
             if mode == "hybrid" and dense_candidates and bm25_candidates:
                 avg_d = sum(c["final_score"] for c in dense_candidates) / len(dense_candidates)
                 avg_b = sum(c["final_score"] for c in bm25_candidates) / len(bm25_candidates)
                 self.log(f"   Dense avg: {avg_d:.3f}, BM25 avg: {avg_b:.3f}")
 
             if not candidates:
-                self.root.after(0, self._append_response, "⚠️ Hiç ilgili döküman bulunamadı.\n")
+                self.root.after(0, self._append_response, "⚠️ No relevant documents found.\n")
                 if query_info["use_field_filtering"]:
                     self.root.after(0, self._append_response,
-                                    f"💡 '{query_info['target_field']}' alanında sonuç yok. Genel arama deneyin.\n")
+                                    f"💡 '{query_info['target_field']}' alanında sonuç yok. General search deneyin.\n")
                 return
 
             # ── Batch embeddings ──────────────────────────────────────────────
-            self.log("🧮 Embeddings hesaplanıyor (batch)...")
+            self.log("🧮 Computing embeddings (batch)...")
             self.root.after(0, self._set_progress, 50, "Embedding...")
             self.current_query_emb = embed_model.get_query_embedding(query_info["search_terms"])
 
@@ -912,7 +911,7 @@ class RAGApp:
                     [c["text"][:1000] for c in candidates], show_progress=False
                 )
             except Exception:
-                self.log("⚠️ Batch embedding başarısız, tek tek hesaplanıyor...")
+                self.log("⚠️ Batch embedding failed, computing one by one...")
                 cand_embs = []
                 for c in candidates:
                     try:
@@ -926,8 +925,8 @@ class RAGApp:
             # ── MMR ───────────────────────────────────────────────────────────
             max_k = self.max_contexts.get()
             lambda_val = self.relevance_lambda.get()
-            self.log(f"🎯 MMR seçimi (k={max_k}, λ={lambda_val})...")
-            self.root.after(0, self._set_progress, 60, "MMR seçimi...")
+            self.log(f"🎯 MMR selection (k={max_k}, λ={lambda_val})...")
+            self.root.after(0, self._set_progress, 60, "MMR selection...")
 
             sel_idxs = mmr_select(self.current_query_emb, cand_embs, k=max_k, lambda_val=lambda_val)
             if not sel_idxs:
@@ -936,7 +935,7 @@ class RAGApp:
 
             self.sel_texts = [candidates[i] for i in sel_idxs]
             self.sel_texts = self.pack_contexts_dynamically(self.sel_texts, max_tokens=3000)
-            self.log(f"✅ {len(self.sel_texts)} bağlam seçildi")
+            self.log(f"✅ {len(self.sel_texts)} contexts selected")
 
             if mode == "hybrid":
                 dense_sel = sum(1 for c in self.sel_texts if c["type"] == "dense")
@@ -944,7 +943,7 @@ class RAGApp:
                 self.log(f"   Dense={dense_sel}, BM25={bm25_sel}")
 
             # Metadata summary
-            meta_lines = [f"🎯 Seçilen {len(self.sel_texts)} CAPA | Mode: {mode.upper()}\n"]
+            meta_lines = [f"🎯 Selected {len(self.sel_texts)} CAPA | Mode: {mode.upper()}\n"]
             for i, c in enumerate(self.sel_texts):
                 meta = c["meta"]
                 cid    = meta.get("capa_id", "N/A")
@@ -958,8 +957,8 @@ class RAGApp:
             self._refine_loop(q, self.sel_texts, query_info)
 
         except Exception as exc:
-            self.log(f"❌ Hata: {exc}\n{traceback.format_exc()[:300]}")
-            self.root.after(0, lambda: messagebox.showerror("Hata", str(exc)))
+            self.log(f"❌ Error: {exc}\n{traceback.format_exc()[:300]}")
+            self.root.after(0, lambda: messagebox.showerror("Error", str(exc)))
         finally:
             self.root.after(0, self._reset_ui)
 
@@ -983,7 +982,7 @@ class RAGApp:
 
         for i, cand in enumerate(sel_texts):
             if self._cancel_requested:
-                self.log("⏹ İptal — refine durduruldu.")
+                self.log("⏹ Cancel — refine durduruldu.")
                 self.root.after(0, self._append_response, "\n⏹ Kullanıcı tarafından iptal edildi.\n")
                 break
 
@@ -998,7 +997,7 @@ class RAGApp:
 
             context = cand["text"]
             if len(context) > 3000:
-                context = context[:3000] + "\n[...metin kısaltıldı]"
+                context = context[:3000] + "\n[...text truncated]"
 
             progress = 60 + (i / total) * 35
             label = f"CAPA {i+1}/{total}: {capa_id}"
@@ -1026,34 +1025,35 @@ class RAGApp:
             # Build prompt
             if current_answer is None:
                 prompt = (
-                    "Sen bir kalite yönetim analisti uzmansın. CAPA, NCR, 8D ve sapma kayıtları "
-                    "konusunda deneyimlisin. Yalnızca aşağıdaki bağlama dayanarak analiz yap.\n\n"
-                    f"**CAPA Kaydı {i+1}/{total}:**\n"
-                    f"ID: {capa_id} | Status: {status} | Departman: {dept} | Risk: {risk}\n"
+                    "You are an expert quality-management analyst with experience in CAPA, "
+                    "NCR, 8D, and deviation records. Analyse the case using only the context "
+                    "given below.\n\n"
+                    f"**CAPA record {i+1}/{total}:**\n"
+                    f"ID: {capa_id} | Status: {status} | Department: {dept} | Risk: {risk}\n"
                     f"{field_highlight}\n"
                     f"{context}\n\n"
-                    f"**Soru:** {query_info['original_query']}\n"
-                    + (f"**Hedef Alan:** {query_info['target_field']}\n" if query_info["use_field_filtering"] else "") +
-                    "\nAşağıdaki yapıda analiz yap (Türkçe):\n"
-                    "📋 **ÖZET:** (2-3 cümle)\n"
-                    "🔍 **KÖK NEDEN ANALİZİ:**\n"
-                    "⚠️ **RİSK DEĞERLENDİRMESİ:**\n"
-                    "✅ **DÜZELTİCİ FAALİYETLER:**\n"
-                    "💡 **ÖNERİLER:**\n"
+                    f"**Question:** {query_info['original_query']}\n"
+                    + (f"**Target field:** {query_info['target_field']}\n" if query_info["use_field_filtering"] else "") +
+                    "\nProduce an analysis in the following structure:\n"
+                    "📋 **SUMMARY:** (2–3 sentences)\n"
+                    "🔍 **ROOT-CAUSE ANALYSIS:**\n"
+                    "⚠️ **RISK ASSESSMENT:**\n"
+                    "✅ **CORRECTIVE ACTIONS:**\n"
+                    "💡 **RECOMMENDATIONS:**\n"
                 )
             else:
                 prompt = (
-                    f"Mevcut analiz:\n{current_answer[:1500]}\n\n"
-                    f"---\nYeni CAPA Kaydı {i+1}/{total}:\n"
-                    f"ID: {capa_id} | Status: {status} | Departman: {dept} | Risk: {risk}\n"
+                    f"Current analysis:\n{current_answer[:1500]}\n\n"
+                    f"---\nNew CAPA record {i+1}/{total}:\n"
+                    f"ID: {capa_id} | Status: {status} | Department: {dept} | Risk: {risk}\n"
                     f"{field_highlight}\n{context}\n\n"
-                    f"**Soru:** {query_info['original_query']}\n\n"
-                    "Bu yeni kayıt mevcut analize yeni bilgi, örüntü veya düzeltme ekliyorsa, "
-                    "güncellenmiş analizi ver (Türkçe, aynı yapıda). "
-                    "Eklenecek yeni bilgi yoksa tam olarak şunu yaz: DEGISIKLIK_YOK"
+                    f"**Question:** {query_info['original_query']}\n\n"
+                    "If this new record adds information, patterns, or corrections to the "
+                    "current analysis, return the updated analysis (same structure). "
+                    "If there is nothing new to add, return exactly: NO_CHANGE"
                 )
 
-            refine_status = "hata"
+            refine_status = "error"
             try:
                 answer = (query_lmstudio_chat(
                     self.server_url.get(), self.model_name.get(), prompt, timeout=180
@@ -1061,21 +1061,21 @@ class RAGApp:
 
                 if current_answer is None:
                     current_answer = answer
-                    refine_status = "ilk cevap"
-                elif "DEGISIKLIK_YOK" in answer.upper():
-                    refine_status = "değişiklik yok"
+                    refine_status = "initial answer"
+                elif "NO_CHANGE" in answer.upper() or "DEGISIKLIK_YOK" in answer.upper():
+                    refine_status = "no change"
                 else:
                     current_answer = answer
-                    refine_status = "güncellendi"
+                    refine_status = "updated"
 
                 self.log(f"✅ CAPA {i+1}: {refine_status}")
                 self.root.after(0, self._append_response,
                                 f"  [{i+1}/{total}] {capa_id}: {refine_status}\n")
 
             except Exception as e:
-                self.log(f"❌ LLM hatası (CAPA {i+1}): {e}")
+                self.log(f"❌ LLM error (CAPA {i+1}): {e}")
                 self.root.after(0, self._append_response,
-                                f"  [{i+1}/{total}] {capa_id}: LLM hatası — {str(e)[:80]}\n")
+                                f"  [{i+1}/{total}] {capa_id}: LLM error — {str(e)[:80]}\n")
 
             # Store for export
             self._analysis_results.append({
@@ -1087,7 +1087,7 @@ class RAGApp:
                 "repeated_issue": repeated,
                 "age_days":       age,
                 "source_type":    cand["type"],
-                "field_match":    "Evet" if cand.get("field_match") else "Hayır",
+                "field_match":    "Yes" if cand.get("field_match") else "No",
                 "refine_status":  refine_status,
                 "query":          q,
                 "llm_answer":     current_answer or "",
@@ -1098,17 +1098,17 @@ class RAGApp:
         if current_answer:
             final_text = (
                 f"\n{'='*60}\n"
-                f"🏁 Final CAPA Analizi ({len(sel_texts)} kayıt incelendi)\n"
+                f"🏁 Final CAPA analysis ({len(sel_texts)} records reviewed)\n"
                 f"{'-'*60}\n"
                 f"{current_answer}\n"
                 f"{'-'*60}\n"
             )
         else:
-            final_text = "\n⚠️ Hiçbir bağlamdan cevap alınamadı.\n"
+            final_text = "\n⚠️ No answer obtained from any context.\n"
 
         self.root.after(0, self._append_response, final_text)
-        self.root.after(0, self._set_progress, 100, "Tamamlandı")
-        self.log("✅ Refine analizi tamamlandı")
+        self.root.after(0, self._set_progress, 100, "Completed")
+        self.log("✅ Refine analysis completed")
 
     # ──────────────────────────────────────────────────────────────────────────
     # Cross-pattern analysis
@@ -1117,10 +1117,10 @@ class RAGApp:
     def run_cross_pattern(self):
         """Launch cross-pattern analysis over all retrieved records."""
         if not self.sel_texts:
-            messagebox.showerror("Hata", "Önce bir arama yapın.")
+            messagebox.showerror("Error", "Please run a search first.")
             return
         if len(self.sel_texts) < 2:
-            messagebox.showwarning("Uyarı", "Cross-pattern analizi için en az 2 CAPA kaydı gerekli.")
+            messagebox.showwarning("Warning", "Cross-pattern analysis requires at least 2 CAPA records.")
             return
 
         self.start_button.config(state=tk.DISABLED)
@@ -1135,9 +1135,9 @@ class RAGApp:
             records_text = ""
             for i, cand in enumerate(self.sel_texts):
                 meta = cand["meta"]
-                cid  = meta.get("capa_id", f"KAYIT_{i+1}")
+                cid  = meta.get("capa_id", f"RECORD_{i+1}")
                 records_text += (
-                    f"\n--- KAYIT {i+1} (ID: {cid}) ---\n"
+                    f"\n--- RECORD {i+1} (ID: {cid}) ---\n"
                     f"Status: {meta.get('capa_status','N/A')} | "
                     f"Dept: {meta.get('department','N/A')} | "
                     f"Risk: {meta.get('risk_priority_number','N/A')}\n"
@@ -1145,28 +1145,31 @@ class RAGApp:
                 )
 
             prompt = (
-                f"Sen bir kalite yönetim analisti uzmansın. Aşağıdaki {len(self.sel_texts)} kalite kaydını "
-                f"(CAPA, NCR, 8D, sapma) analiz ederek kayıtlar arası örüntüleri belirle.\n\n"
-                f"**KALİTE KAYITLARI:**\n{records_text}\n"
-                f"**KULLANICI SORGUSU:** {self.current_query}\n\n"
-                "Aşağıdaki örüntüleri Türkçe olarak raporla (kayıt ID'lerini mutlaka belirt):\n\n"
-                "## 🔗 1. ORTAK KÖK NEDENLER\n"
-                "Aynı kök nedenden kaynaklanan ancak farklı bölümlerde veya farklı hata biçimleriyle "
-                "tezahür eden kayıtlar. Hangi kayıtlar aynı kök nedeni paylaşıyor?\n\n"
-                "## 🔄 2. BENZER GÖRÜNEN HATALAR\n"
-                "Farklı kök nedenlere sahip ancak benzer görünen hatalara yol açan kayıtlar. "
-                "Yüzeysel benzerlik yanıltıcı mı?\n\n"
-                "## 📊 3. SİSTEMİK ÖRÜNTÜLER\n"
-                "Tekrarlayan sorunlar, yüksek riskli alanlar, belirli departmanların kronik sorunları, "
-                "sistemik zayıflıklar.\n\n"
-                "## 💡 4. SİSTEMİK ÖNLEYİCİ FAALİYET ÖNERİLERİ\n"
-                "Tespit edilen örüntülere dayalı olarak hangi sistematik önleyici faaliyetler önerilir? "
-                "Geleneksel anahtar kelime aramasının kaçırabileceği bağlantıları vurgula."
+                f"You are an expert quality-management analyst. Analyse the following "
+                f"{len(self.sel_texts)} quality records (CAPA, NCR, 8D, deviation) and "
+                f"identify cross-record patterns.\n\n"
+                f"**QUALITY RECORDS:**\n{records_text}\n"
+                f"**USER QUERY:** {self.current_query}\n\n"
+                "Report the following patterns in English (always cite the record IDs you "
+                "refer to):\n\n"
+                "## 🔗 1. SHARED ROOT CAUSES\n"
+                "Records that originate from the same hidden root cause but manifest in "
+                "different departments or different failure modes. Which records share the "
+                "same root cause?\n\n"
+                "## 🔄 2. SIMILAR-LOOKING FAILURES, DIFFERENT CAUSES\n"
+                "Records with different root causes that produce similar-looking failures. "
+                "Is the surface similarity misleading?\n\n"
+                "## 📊 3. SYSTEMIC PATTERNS\n"
+                "Recurring issues, high-risk areas, chronic problems in specific "
+                "departments, systemic weaknesses.\n\n"
+                "## 💡 4. SYSTEMIC PREVENTIVE-ACTION RECOMMENDATIONS\n"
+                "Based on the detected patterns, what systemic preventive actions would "
+                "you recommend? Emphasise links a traditional keyword search would miss."
             )
 
-            self.log(f"🔗 Cross-pattern analizi: {len(self.sel_texts)} kayıt")
+            self.log(f"🔗 Cross-pattern analysis: {len(self.sel_texts)} records")
             self.root.after(0, self._append_response,
-                            f"\n{'='*60}\n🔗 Cross-Pattern Analizi ({len(self.sel_texts)} CAPA Kaydı)\n{'='*60}\n")
+                            f"\n{'='*60}\n🔗 Cross-Pattern Analysis ({len(self.sel_texts)} CAPA records)\n{'='*60}\n")
 
             answer = query_lmstudio_chat(
                 self.server_url.get(), self.model_name.get(), prompt, timeout=300
@@ -1176,7 +1179,7 @@ class RAGApp:
 
         except Exception as e:
             self.log(f"❌ Cross-pattern hatası: {e}")
-            self.root.after(0, lambda: messagebox.showerror("Hata", str(e)))
+            self.root.after(0, lambda: messagebox.showerror("Error", str(e)))
         finally:
             self.root.after(0, self._reset_ui)
 
@@ -1187,15 +1190,15 @@ class RAGApp:
     def export_results(self):
         """Export analysis results to Excel or CSV."""
         if not self._analysis_results:
-            messagebox.showwarning("Uyarı", "Aktarılacak sonuç yok. Önce arama yapın.")
+            messagebox.showwarning("Warning", "No results to export. Please run a search first.")
             return
         if not PANDAS_AVAILABLE:
-            messagebox.showerror("Hata", "Dışa aktarma için pandas gerekli.\npip install pandas openpyxl")
+            messagebox.showerror("Error", "Export requires pandas.\npip install pandas openpyxl")
             return
 
         save_path = filedialog.asksaveasfilename(
             defaultextension=".xlsx",
-            filetypes=[("Excel", "*.xlsx"), ("CSV (UTF-8)", "*.csv"), ("Tüm dosyalar", "*.*")],
+            filetypes=[("Excel", "*.xlsx"), ("CSV (UTF-8)", "*.csv"), ("All files", "*.*")],
             initialfile=f"capa_analysis_{datetime.now().strftime('%Y%m%d_%H%M%S')}.xlsx",
         )
         if not save_path:
@@ -1212,17 +1215,17 @@ class RAGApp:
                 df.to_csv(save_path, index=False, encoding="utf-8-sig")
             else:
                 with pd.ExcelWriter(save_path, engine="openpyxl") as writer:
-                    df.to_excel(writer, index=False, sheet_name="CAPA Analizi")
-                    ws = writer.sheets["CAPA Analizi"]
+                    df.to_excel(writer, index=False, sheet_name="CAPA Analysis")
+                    ws = writer.sheets["CAPA Analysis"]
                     # Auto-width for readability
                     for col in ws.columns:
                         max_len = max((len(str(cell.value or "")) for cell in col), default=10)
                         ws.column_dimensions[col[0].column_letter].width = min(max_len + 4, 80)
 
-            self.log(f"✅ Sonuçlar aktarıldı: {save_path}")
-            messagebox.showinfo("Başarılı", f"Sonuçlar kaydedildi:\n{save_path}")
+            self.log(f"✅ Results exported: {save_path}")
+            messagebox.showinfo("Success", f"Results saved:\n{save_path}")
         except Exception as e:
-            messagebox.showerror("Hata", f"Dışa aktarma hatası:\n{e}")
+            messagebox.showerror("Error", f"Export error:\n{e}")
 
 
 def main():

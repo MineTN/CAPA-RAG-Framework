@@ -58,7 +58,7 @@ class DocumentEmbeddingGUI:
         self.download_dir = tk.StringVar(value="./models")
         
         # CAPA Variables
-        self.doc_type = tk.StringVar(value="doc")  # "capa" or "doc"
+        self.doc_type = tk.StringVar(value="capa")  # "capa" or "doc"
         self.capa_config_path = tk.StringVar(value="capa_config.json")
         self.capa_config: Dict[str, Any] = {}
         self.vector_targets = []
@@ -82,7 +82,7 @@ class DocumentEmbeddingGUI:
         
         # Show Excel warning if not available
         if not EXCEL_AVAILABLE:
-            self.log("⚠️ UYARI: pandas yüklü değil. Excel desteği için 'pip install pandas openpyxl' çalıştırın.")
+            self.log("⚠️ WARNING: pandas not installed. For Excel support run 'pip install pandas openpyxl'.")
     
     def load_capa_config(self):
         """Load CAPA config from JSON file."""
@@ -92,13 +92,13 @@ class DocumentEmbeddingGUI:
                 with open(config_path, 'r', encoding='utf-8') as f:
                     self.capa_config = json.load(f)
                 self.vector_targets = self.capa_config.get("vector_targets", [])
-                self.log(f"✅ CAPA config yüklendi: {config_path}")
+                self.log(f"✅ CAPA config loaded: {config_path}")
                 return True
             else:
-                self.log(f"⚠️ Config dosyası bulunamadı: {config_path}")
+                self.log(f"⚠️ Config file not found: {config_path}")
                 return False
         except Exception as e:
-            self.log(f"❌ Config yükleme hatası: {e}")
+            self.log(f"❌ Config load error: {e}")
             return False
     
     def generate_collection_name(self, doc_type: str, timestamp: str = None) -> str:
@@ -129,7 +129,7 @@ class DocumentEmbeddingGUI:
         # Chroma DB Directory
         self.create_path_selector(
             settings_frame, 
-            "🗄️ ChromaDB Kayıt Yeri:", 
+            "🗄️ ChromaDB Storage Location:", 
             self.chroma_dir, 
             self.browse_chroma_dir,
             0
@@ -138,7 +138,7 @@ class DocumentEmbeddingGUI:
         # Embedding Model Path
         self.create_path_selector(
             settings_frame, 
-            "🔎 Embedding Model Yolu:", 
+            "🔎 Embedding Model Path:", 
             self.embed_model_path, 
             self.browse_embed_model,
             1
@@ -147,7 +147,7 @@ class DocumentEmbeddingGUI:
         # Collection Name
         tk.Label(
             settings_frame, 
-            text="📁 Koleksiyon Adı:",
+            text="📁 Collection Name:",
             bg="#3B4252", 
             fg="#ECEFF4"
         ).grid(row=2, column=0, sticky="w", pady=5)
@@ -164,17 +164,17 @@ class DocumentEmbeddingGUI:
         # Reload Config Button
         tk.Button(
             settings_frame, 
-            text="🔄 Config Yenile",
+            text="🔄 Reload Config",
             command=self.load_capa_config,
             bg="#5E81AC",
             fg="#ECEFF4",
             width=15
         ).grid(row=2, column=2, padx=(5, 0))
         
-        # Yeni Model İndir Butonu
+        # Download New Model Butonu
         self.create_button(
             settings_frame,
-            "🆕 Yeni Model İndir",
+            "🆕 Download New Model",
             self.open_model_download_window,
             "#88C0D0"
         ).grid(row=2, column=3, padx=(5, 0))
@@ -185,7 +185,7 @@ class DocumentEmbeddingGUI:
         
         tk.Label(
             advanced_frame, 
-            text="📏 Chunk Boyutu:",
+            text="📏 Chunk Size:",
             bg="#3B4252", 
             fg="#ECEFF4"
         ).grid(row=0, column=0, sticky="w")
@@ -229,7 +229,7 @@ class DocumentEmbeddingGUI:
         
         tk.Label(
             doc_type_frame, 
-            text="📋 Doc Tipi:",
+            text="📋 Doc Type:",
             bg="#3B4252", 
             fg="#ECEFF4"
         ).pack(side=tk.LEFT)
@@ -246,7 +246,7 @@ class DocumentEmbeddingGUI:
         
         tk.Radiobutton(
             doc_type_frame, 
-            text="Standart Doc", 
+            text="Standard Doc", 
             variable=self.doc_type, 
             value="doc", 
             bg="#3B4252", 
@@ -268,7 +268,7 @@ class DocumentEmbeddingGUI:
         # Documents Frame
         docs_frame = tk.LabelFrame(
             main_frame, 
-            text="📄 Dökümanlar",
+            text="📄 Documents",
             font=("Arial", 12, "bold"),
             bg="#3B4252", 
             fg="#ECEFF4",
@@ -283,28 +283,28 @@ class DocumentEmbeddingGUI:
         
         self.create_button(
             button_frame,
-            "📁 Klasör Ekle",
+            "📁 Add Folder",
             self.add_directory,
             "#5E81AC"
         ).pack(side=tk.LEFT, padx=(0, 10))
         
         self.create_button(
             button_frame,
-            "📄 Dosya Ekle", 
+            "📄 Add Files", 
             self.add_files,
             "#5E81AC"
         ).pack(side=tk.LEFT, padx=(0, 10))
         
         self.create_button(
             button_frame,
-            "🗑️ Temizle",
+            "🗑️ Clear",
             self.clear_documents,
             "#BF616A"
         ).pack(side=tk.LEFT, padx=(0, 10))
         
         self.create_button(
             button_frame,
-            "📊 İstatistik",
+            "📊 Statistics",
             self.show_stats,
             "#D08770"
         ).pack(side=tk.LEFT)
@@ -344,7 +344,7 @@ class DocumentEmbeddingGUI:
         # Cancel button
         self.cancel_button = self.create_button(
             process_frame,
-            "⏹ İptal",
+            "⏹ Cancel",
             self.cancel_processing,
             "#BF616A"
         )
@@ -354,7 +354,7 @@ class DocumentEmbeddingGUI:
         # Process button
         self.process_button = self.create_button(
             process_frame,
-            "🚀 Embedding Başlat",
+            "🚀 Start Embedding",
             self.start_processing,
             "#A3BE8C"
         )
@@ -363,7 +363,7 @@ class DocumentEmbeddingGUI:
         # Log Frame
         log_frame = tk.LabelFrame(
             main_frame,
-            text="📋 İşlem Logları",
+            text="📋 Process Logs",
             font=("Arial", 12, "bold"),
             bg="#3B4252",
             fg="#ECEFF4",
@@ -427,8 +427,8 @@ class DocumentEmbeddingGUI:
         
     def create_context_menu(self):
         self.context_menu = tk.Menu(self.root, tearoff=0, bg="#3B4252", fg="#ECEFF4")
-        self.context_menu.add_command(label="🗑️ Seçili Öğeyi Sil", command=self.remove_selected_document)
-        self.context_menu.add_command(label="👁️ Dosya Yolunu Göster", command=self.show_file_path)
+        self.context_menu.add_command(label="🗑️ Remove Selected Item", command=self.remove_selected_document)
+        self.context_menu.add_command(label="👁️ Show File Path", command=self.show_file_path)
         
         self.doc_listbox.bind("<Button-3>", self.show_context_menu)
         
@@ -457,20 +457,20 @@ class DocumentEmbeddingGUI:
     def add_directory(self):
         directory = filedialog.askdirectory()
         if directory:
-            self.log(f"📁 Klasör eklendi: {directory}")
+            self.log(f"📁 Folder added: {directory}")
             self.scan_directory(directory)
             self.update_document_list()
             
     def add_files(self):
         filetypes = [
-            ("Tüm Desteklenen", "*.txt;*.docx;*.doc;*.md;*.rtf;*.html;*.htm;*.xls;*.xlsx;*.pdf"),
-            ("Text Dosyaları", "*.txt"),
-            ("Word Dosyaları", "*.docx;*.doc"),
-            ("Excel Dosyaları", "*.xls;*.xlsx"),
-            ("PDF Dosyaları", "*.pdf"),
+            ("All Supported", "*.txt;*.docx;*.doc;*.md;*.rtf;*.html;*.htm;*.xls;*.xlsx;*.pdf"),
+            ("Text files", "*.txt"),
+            ("Word files", "*.docx;*.doc"),
+            ("Excel files", "*.xls;*.xlsx"),
+            ("PDF files", "*.pdf"),
             ("Markdown", "*.md"),
-            ("HTML Dosyaları", "*.html;*.htm"),
-            ("Tüm Dosyalar", "*.*")
+            ("HTML files", "*.html;*.htm"),
+            ("All files", "*.*")
         ]
         
         files = filedialog.askopenfilenames(filetypes=filetypes)
@@ -486,15 +486,15 @@ class DocumentEmbeddingGUI:
                         if ext in ['.xls', '.xlsx']:
                             excel_count += 1
                     else:
-                        self.log(f"⚠️ Desteklenmeyen dosya türü: {file_path}")
+                        self.log(f"⚠️ Unsupported file type: {file_path}")
             
             if excel_count > 0:
-                self.log(f"📊 {excel_count} Excel dosyası eklendi")
+                self.log(f"📊 {excel_count} Excel files added")
                 if self.doc_type.get() == "capa":
-                    self.log("🔍 Kalite Kaydı modu (CAPA/NCR/8D): Excel dosyaları yapılandırılmış kayıt formatında işlenecek")
+                    self.log("🔍 Quality Record mode (CAPA/NCR/8D): Excel files will be processed as structured records")
                 else:
-                    self.log("⚠️ Excel Format Uyarısı: Her satır ayrı bir kayıt olarak işlenecektir.")
-                    self.log("   Beklenen format: Başlık satırı + veri satırları (ID, Tarih, Problem, Çözüm vb.)")
+                    self.log("⚠️ Excel Format Warning: Each row will be processed as a separate record.")
+                    self.log("   Expected format: Header row + data rows (ID, Date, Problem, Solution, etc.)")
                         
             self.log(f"📄 Toplam {added_count} dosya eklendi")
             self.update_document_list()
@@ -516,21 +516,21 @@ class DocumentEmbeddingGUI:
                             excel_count += 1
         
         if excel_count > 0:
-            self.log(f"📊 {excel_count} Excel dosyası bulundu")
+            self.log(f"📊 {excel_count} Excel files found")
             if self.doc_type.get() == "capa":
-                self.log("🔍 Kalite Kaydı modu (CAPA/NCR/8D): Excel dosyaları yapılandırılmış kayıt formatında işlenecek")
+                self.log("🔍 Quality Record mode (CAPA/NCR/8D): Excel files will be processed as structured records")
             else:
-                self.log("⚠️ Excel Format Uyarısı: Her satır ayrı bir kayıt olarak işlenecektir.")
+                self.log("⚠️ Excel Format Warning: Each row will be processed as a separate record.")
                         
         self.log(f"🔍 {directory} klasöründen {added_count} dosya bulundu")
         
     def clear_documents(self):
         if self.document_paths:
-            result = messagebox.askyesno("Onay", "Tüm dökümanları listeden kaldırmak istediğinize emin misiniz?")
+            result = messagebox.askyesno("Confirm", "Are you sure you want to remove all documents from the list?")
             if result:
                 self.document_paths.clear()
                 self.update_document_list()
-                self.log("🗑️ Tüm dökümanlar temizlendi")
+                self.log("🗑️ All documents cleared")
                 
     def remove_selected_document(self):
         selection = self.doc_listbox.curselection()
@@ -538,14 +538,14 @@ class DocumentEmbeddingGUI:
             index = selection[0]
             removed_path = self.document_paths.pop(index)
             self.update_document_list()
-            self.log(f"🗑️ Kaldırıldı: {Path(removed_path).name}")
+            self.log(f"🗑️ Removed: {Path(removed_path).name}")
             
     def show_file_path(self):
         selection = self.doc_listbox.curselection()
         if selection:
             index = selection[0]
             file_path = self.document_paths[index]
-            messagebox.showinfo("Dosya Yolu", file_path)
+            messagebox.showinfo("File Path", file_path)
             
     def update_document_list(self):
         self.doc_listbox.delete(0, tk.END)
@@ -584,19 +584,19 @@ class DocumentEmbeddingGUI:
                 
         size_mb = total_size / (1024 * 1024)
         
-        stats_text = f"""📊 Döküman İstatistikleri:
+        stats_text = f"""📊 Document Statistics:
         
-📄 Toplam Dosya: {total_files}
-💾 Toplam Boyut: {size_mb:.1f} MB
-📋 Doc Tipi: {'CAPA / NCR / 8D' if self.doc_type.get() == 'capa' else 'Standart Doc'}
+📄 Total Files: {total_files}
+💾 Total Size: {size_mb:.1f} MB
+📋 Doc Type: {'CAPA / NCR / 8D' if self.doc_type.get() == 'capa' else 'Standard Doc'}
         
-📁 Dosya Türleri:"""
+📁 File Types:"""
         
         for ext, count in sorted(ext_counts.items()):
             icon = "📊" if ext in ['.xls', '.xlsx'] else "📄"
             stats_text += f"\n  {icon} {ext}: {count} dosya"
             
-        messagebox.showinfo("İstatistikler", stats_text)
+        messagebox.showinfo("Statistics", stats_text)
         
     def log(self, message):
         timestamp = time.strftime("%H:%M:%S")
@@ -611,22 +611,22 @@ class DocumentEmbeddingGUI:
         
     def open_model_download_window(self):
         if self.is_downloading:
-            messagebox.showwarning("Uyarı", "Zaten indirme işlemi devam ediyor.")
+            messagebox.showwarning("Warning", "A download is already in progress.")
             return
 
         win = tk.Toplevel(self.root)
-        win.title("Yeni Model İndir")
+        win.title("Download New Model")
         win.geometry("760x180")
         win.configure(bg="#2E3440")
         win.transient(self.root)
         win.grab_set()
         
-        tk.Label(win, text=f"Model Adı (örnek: {DEFAULT_EMBED_MODEL}):", bg="#2E3440", fg="#ECEFF4").grid(row=0, column=0, sticky="w", padx=10, pady=(10, 2))
+        tk.Label(win, text=f"Model name (example: {DEFAULT_EMBED_MODEL}):", bg="#2E3440", fg="#ECEFF4").grid(row=0, column=0, sticky="w", padx=10, pady=(10, 2))
         model_entry = tk.Entry(win, width=50, bg="#434C5E", fg="#ECEFF4", insertbackground="#ECEFF4")
         model_entry.insert(0, DEFAULT_EMBED_MODEL)
         model_entry.grid(row=0, column=1, padx=10, pady=(10, 2))
 
-        tk.Label(win, text="Saklama Klasörü (model burada kaydedilecek):", bg="#2E3440", fg="#ECEFF4").grid(row=1, column=0, sticky="w", padx=10, pady=(6,2))
+        tk.Label(win, text="Storage folder (model will be saved here):", bg="#2E3440", fg="#ECEFF4").grid(row=1, column=0, sticky="w", padx=10, pady=(6,2))
         folder_entry = tk.Entry(win, width=40, bg="#434C5E", fg="#ECEFF4", insertbackground="#ECEFF4")
         folder_entry.grid(row=1, column=1, padx=10, pady=(6,2))
         folder_entry.insert(0, self.download_dir.get())
@@ -646,10 +646,10 @@ class DocumentEmbeddingGUI:
             model_name = model_entry.get().strip()
             save_folder = folder_entry.get().strip()
             if not model_name:
-                messagebox.showwarning("Uyarı", "Model adı giriniz.")
+                messagebox.showwarning("Warning", "Please enter a model name.")
                 return
             if not save_folder:
-                messagebox.showwarning("Uyarı", "Saklama klasörü seçiniz.")
+                messagebox.showwarning("Warning", "Please choose a storage folder.")
                 return
 
             model_folder_name = model_name.replace("/", "-")
@@ -657,35 +657,35 @@ class DocumentEmbeddingGUI:
             target_dir = target_dir.replace("\\", "/")
 
             if os.path.exists(target_dir):
-                messagebox.showwarning("Uyarı", f"{model_folder_name} zaten bu klasörde mevcut.")
+                messagebox.showwarning("Warning", f"{model_folder_name} already exists in this folder.")
                 return
 
             def do_download():
                 try:
                     self.is_downloading = True
-                    status_label.config(text="İndiriliyor... (bu işlem uzun sürebilir)")
-                    self.log(f"⬇️ Model indiriliyor: {model_name} -> {target_dir}")
+                    status_label.config(text="Downloading... (this may take a while)")
+                    self.log(f"⬇️ Downloading model: {model_name} -> {target_dir}")
                     snapshot_download(repo_id=model_name, local_dir=target_dir, local_dir_use_symlinks=False)
-                    self.log(f"✅ Model indirildi: {target_dir}")
+                    self.log(f"✅ Model downloaded: {target_dir}")
                     self.embed_model_path.set(target_dir)
                     self.root.after(0, lambda: messagebox.showinfo(
-                        "Başarılı", 
-                        f"Model indirildi ve {target_dir} içine kaydedildi.\nEmbedding yolu otomatik güncellendi.",
+                        "Success", 
+                        f"Model downloaded and saved to {target_dir}.\nEmbedding path updated automatically.",
                         parent=win
                     ))
-                    status_label.config(text="İndirme tamamlandı.")
+                    status_label.config(text="Download completed.")
                     self.root.after(0, win.destroy)
                 except Exception as e:
-                    self.log(f"❌ Model indirme hatası: {e}")
-                    self.root.after(0, lambda: messagebox.showerror("Hata", f"Model indirilirken hata oluştu:\n{e}", parent=win))
-                    status_label.config(text="İndirme başarısız.")
+                    self.log(f"❌ Model download error: {e}")
+                    self.root.after(0, lambda: messagebox.showerror("Error", f"Error while downloading model:\n{e}", parent=win))
+                    status_label.config(text="Download failed.")
                 finally:
                     self.is_downloading = False
 
             t = threading.Thread(target=do_download, daemon=True)
             t.start()
 
-        download_btn = tk.Button(win, text="İndir", command=download_action, bg="#A3BE8C", fg="#ECEFF4")
+        download_btn = tk.Button(win, text="Download", command=download_action, bg="#A3BE8C", fg="#ECEFF4")
         download_btn.grid(row=2, column=1, pady=12)
 
     def create_smart_summary(self, text: str, field_name: str) -> str:
@@ -693,7 +693,7 @@ class DocumentEmbeddingGUI:
         if not text or not isinstance(text, str):
             return str(text) if text else ""
         
-        stopwords = {'the', 've', 'bir', 'bu', 'şu', 'veya', 'ile', 'için', 'and', 'or', 'but', 'the', 'a', 'an'}
+        stopwords = {'the', 'a', 'an', 'and', 'or', 'but', 'of', 'to', 'in', 'on', 'with', 'for', 'as', 'by'}
         words = text.lower().split()
         important_words = [w for w in words if w not in stopwords and len(w) > 3]
         
@@ -716,41 +716,48 @@ class DocumentEmbeddingGUI:
         else:
             return ' '.join(important_words[:10]) if important_words else text[:100]
 
+    @staticmethod
+    def _norm_col(name: str) -> str:
+        """Normalise a column/header name the same way the pandas side does."""
+        return str(name).strip().lower().replace(" ", "_")
+
     def validate_excel_format(self, file_path: str) -> bool:
         """
-        Excel dosyasının beklenen formatta olup olmadığını kontrol et.
+        Check whether the Excel file is in the expected format.
         Returns: True if valid, False otherwise
         """
         try:
             df = pd.read_excel(file_path, nrows=1)
             df.columns = df.columns.str.strip().str.lower().str.replace(" ", "_")
-            
+
             column_mapping = self.capa_config.get("capa_format", {})
-            
+
             if not column_mapping:
-                self.log("⚠️ Config'de capa_format bulunamadı!")
+                self.log("⚠️ capa_format not found in config!")
                 return False
-            
-            expected_cols = set(column_mapping.keys())
+
+            # Config keys may be original Excel headers (e.g. "CAPA_ID");
+            # compare normalised on both sides so "CAPA_ID" matches "capa_id".
+            expected_cols = {self._norm_col(k) for k in column_mapping.keys()}
             actual_cols = set(df.columns)
             missing = expected_cols - actual_cols
             
             if missing:
-                self.log(f"❌ Excel format hatası - Eksik kolonlar: {missing}")
+                self.log(f"❌ Excel format error — missing columns: {missing}")
                 self.log(f"   Beklenen: {sorted(expected_cols)}")
                 self.log(f"   Bulunan: {sorted(actual_cols)}")
                 return False
             
             extra = actual_cols - expected_cols
             if extra:
-                self.log(f"ℹ️ Excel'de fazladan kolonlar var (sorun değil): {extra}")
+                self.log(f"ℹ️ Excel has extra columns (not a problem): {extra}")
             
-            self.log(f"✅ Excel format doğrulandı: {Path(file_path).name}")
-            self.log(f"   Kolon sayısı: {len(actual_cols)}, Eşleşen: {len(expected_cols)}")
+            self.log(f"✅ Excel format validated: {Path(file_path).name}")
+            self.log(f"   Column count: {len(actual_cols)}, Matched: {len(expected_cols)}")
             return True
     
         except Exception as e:
-            self.log(f"❌ Format kontrol hatası: {e}")
+            self.log(f"❌ Format check error: {e}")
             import traceback
             self.log(traceback.format_exc()[:300])
             return False
@@ -765,11 +772,11 @@ class DocumentEmbeddingGUI:
             return []
     
         if not self.validate_excel_format(file_path):
-            self.log(f"❌ Excel format uyumsuz, dosya atlandı: {file_path}")
+            self.log(f"❌ Excel format incompatible, file skipped: {file_path}")
             messagebox.showwarning(
-                "Format Uyarısı",
-                f"Excel dosyası beklenen formatta değil:\n{Path(file_path).name}\n\n"
-                "Lütfen config.json'daki kolon isimlerinin Excel'deki header'larla eşleştiğinden emin olun."
+                "Format Warning",
+                f"Excel file is not in the expected format:\n{Path(file_path).name}\n\n"
+                "Please ensure the column names in config.json match the Excel headers."
             )
             return []
     
@@ -783,7 +790,7 @@ class DocumentEmbeddingGUI:
                 df = pd.read_excel(file_path, sheet_name=sheet_name)
             
                 if df.empty:
-                    self.log(f"⚠️ Boş sayfa atlandı: {sheet_name}")
+                    self.log(f"⚠️ Empty sheet skipped: {sheet_name}")
                     continue
             
                 df.columns = df.columns.str.strip().str.lower().str.replace(" ", "_")
@@ -802,12 +809,15 @@ class DocumentEmbeddingGUI:
                 
                     for excel_col, field_info in column_mapping.items():
                         db_field = field_info.get("db_field")
-                        raw_value = row.get(excel_col, None)
-                    
+                        # df.columns was normalised to lower_snake; look up
+                        # the normalised form of the config key so headers
+                        # like "CAPA_ID" still match.
+                        raw_value = row.get(self._norm_col(excel_col), None)
+
                         if pd.isna(raw_value):
                             if field_info.get("type") == "integer":
                                 metadata[db_field] = 0
-                            elif field_info.get("type") == "float":
+                            elif field_info.get("type") in ("float", "percent"):
                                 metadata[db_field] = 0.0
                             elif field_info.get("type") == "json":
                                 metadata[db_field] = []
@@ -824,6 +834,17 @@ class DocumentEmbeddingGUI:
                             elif field_info.get("type") == "float":
                                 try:
                                     metadata[db_field] = float(raw_value)
+                                except:
+                                    metadata[db_field] = 0.0
+                            elif field_info.get("type") == "percent":
+                                # "85%", "85", "0.85" are all accepted and
+                                # normalised to a 0-100 float.
+                                try:
+                                    s = str(raw_value).strip().replace("%", "").replace(",", ".")
+                                    v = float(s)
+                                    if 0.0 <= v <= 1.0:
+                                        v *= 100.0
+                                    metadata[db_field] = v
                                 except:
                                     metadata[db_field] = 0.0
                             elif field_info.get("type") == "json":
@@ -858,13 +879,13 @@ class DocumentEmbeddingGUI:
                     doc = Document(text=full_text, metadata=metadata)
                     documents.append(doc)
             
-                self.log(f"✅ {sheet_name}: {len([d for d in documents if d.metadata.get('sheet_name') == sheet_name])} CAPA satırı işlendi")
+                self.log(f"✅ {sheet_name}: {len([d for d in documents if d.metadata.get('sheet_name') == sheet_name])} CAPA rows processed")
         
-            self.log(f"📊 CAPA Excel toplam: {len(documents)} satır - {file_name}")
+            self.log(f"📊 CAPA Excel total: {len(documents)} satır - {file_name}")
             return documents
     
         except Exception as e:
-            self.log(f"❌ CAPA Excel okuma hatası {file_name}: {str(e)}")
+            self.log(f"❌ CAPA Excel read error {file_name}: {str(e)}")
             import traceback
             self.log(traceback.format_exc()[:500])
             return []
@@ -890,7 +911,7 @@ class DocumentEmbeddingGUI:
                     df = pd.read_excel(file_path, sheet_name=sheet_name)
                     
                     if df.empty:
-                        self.log(f"⚠️ Boş sayfa atlandı: {sheet_name} in {file_name}")
+                        self.log(f"⚠️ Empty sheet skipped: {sheet_name} in {file_name}")
                         continue
                     
                     for idx, row in df.iterrows():
@@ -922,10 +943,10 @@ class DocumentEmbeddingGUI:
                     
                     self.log(f"✅ {sheet_name}: {len(df)} satır işlendi")
                 
-                self.log(f"📊 Excel toplam: {len(documents)} satır döküman oluşturuldu - {file_name}")
+                self.log(f"📊 Excel toplam: {len(documents)} row documents created - {file_name}")
                 
             except Exception as e:
-                self.log(f"❌ Excel okuma hatası {file_name}: {str(e)[:150]}")
+                self.log(f"❌ Excel read error {file_name}: {str(e)[:150]}")
             
             return documents
 
@@ -948,53 +969,62 @@ class DocumentEmbeddingGUI:
                     'backup_time': datetime.now().isoformat()
                 }, f, ensure_ascii=False, indent=2)
             
-            self.log(f"✅ Backup oluşturuldu: {backup_dir}")
+            self.log(f"✅ Backup created: {backup_dir}")
             return True
         except Exception as e:
-            self.log(f"⚠️ Backup başarısız (devam ediliyor): {e}")
+            self.log(f"⚠️ Backup failed (continuing): {e}")
             return False
+
+    def cancel_processing(self):
+        if not self.is_processing:
+            return
+        self._cancel_requested = True
+        self.log("⏹ Cancel request received — will stop after the current batch.")
+        self.cancel_button.config(state=tk.DISABLED)
 
     def start_processing(self):
         if self.is_processing:
-            self.log("⚠️ Zaten bir işlem devam ediyor!")
+            self.log("⚠️ An operation is already in progress!")
             return
             
         if not self.document_paths:
-            messagebox.showerror("Hata", "Lütfen önce döküman ekleyin!")
+            messagebox.showerror("Error", "Please add documents first!")
             return
             
         if not self.embed_model_path.get().strip():
-            messagebox.showerror("Hata", "Lütfen embedding model yolunu belirtin!")
+            messagebox.showerror("Error", "Please specify the embedding model path!")
             return
             
         embed_path = Path(self.embed_model_path.get())
         if not embed_path.exists():
-            messagebox.showerror("Hata", f"Embedding model yolu bulunamadı: {embed_path}")
+            messagebox.showerror("Error", f"Embedding model path not found: {embed_path}")
             return
             
         has_excel = any(Path(p).suffix.lower() in ['.xls', '.xlsx'] for p in self.document_paths)
         if has_excel and not EXCEL_AVAILABLE:
             result = messagebox.askyesno(
-                "Uyarı", 
-                "Excel dosyaları tespit edildi ancak pandas yüklü değil.\n"
-                "Excel dosyaları atlanacak. Devam etmek istiyor musunuz?\n\n"
-                "Excel desteği için: pip install pandas openpyxl"
+                "Warning", 
+                "Excel files were detected but pandas is not installed.\n"
+                "Excel files will be skipped. Continue?\n\n"
+                "For Excel support: pip install pandas openpyxl"
             )
             if not result:
                 return
             
         self.is_processing = True
-        self.process_button.config(text="⏸️ İşleniyor...", state=tk.DISABLED)
-        
+        self._cancel_requested = False
+        self.process_button.config(text="⏸️ Processing...", state=tk.DISABLED)
+        self.cancel_button.config(state=tk.NORMAL)
+
         self.processing_thread = threading.Thread(target=self.process_documents)
         self.processing_thread.daemon = True
         self.processing_thread.start()
         
     def process_documents(self):
         try:
-            self.log("🚀 Embedding işlemi başlatılıyor...")
+            self.log("🚀 Starting embedding process...")
             if self.doc_type.get() == "capa":
-                self.log(f"🔍 CAPA modu aktif - Config: {self.capa_config_path.get()}")
+                self.log(f"🔍 CAPA mode active - Config: {self.capa_config_path.get()}")
                 if self.vector_targets:
                     self.log(f"🎯 Vector Targets: {', '.join(self.vector_targets)}")
             
@@ -1003,16 +1033,16 @@ class DocumentEmbeddingGUI:
                 if Path(path).exists():
                     valid_docs.append(path)
                 else:
-                    self.log(f"⚠️ Dosya bulunamadı: {path}")
+                    self.log(f"⚠️ File not found: {path}")
                     
             if not valid_docs:
-                self.log("❌ Geçerli dosya bulunamadı!")
+                self.log("❌ No valid files found!")
                 return
                 
             self.log(f"📄 {len(valid_docs)} dosya işlenecek")
             self.progress_var.set(10)
             
-            self.log("📂 Dökümanlar yükleniyor...")
+            self.log("📂 Loading documents...")
             documents = []
             excel_row_count = 0
             
@@ -1034,24 +1064,24 @@ class DocumentEmbeddingGUI:
                         reader = SimpleDirectoryReader(input_files=[doc_path])
                         docs = reader.load_data()
                         documents.extend(docs)
-                        self.log(f"✅ Yüklendi: {Path(doc_path).name} ({len(docs)} döküman)")
+                        self.log(f"✅ Loaded: {Path(doc_path).name} ({len(docs)} döküman)")
                     
                     progress = 10 + (i + 1) / len(valid_docs) * 20
                     self.progress_var.set(progress)
                     
                 except Exception as e:
-                    self.log(f"❌ Yüklenemedi {Path(doc_path).name}: {str(e)[:100]}")
+                    self.log(f"❌ Failed to load {Path(doc_path).name}: {str(e)[:100]}")
                     
             if not documents:
-                self.log("❌ Hiç döküman yüklenemedi!")
+                self.log("❌ No documents could be loaded!")
                 return
                 
             self.log(f"✅ Toplam {len(documents)} döküman yüklendi")
             if excel_row_count > 0:
-                self.log(f"📊 Excel'den {excel_row_count} satır döküman oluşturuldu")
+                self.log(f"📊 From Excel {excel_row_count} row documents created")
             self.progress_var.set(30)
             
-            self.log("✂️ Dökümanlar chunk'lara bölünüyor...")
+            self.log("✂️ Splitting documents into chunks...")
             
             excel_docs = [d for d in documents if d.metadata.get("file_type") == "capa_excel" or d.metadata.get("file_type") == "excel"]
             other_docs = [d for d in documents if d.metadata.get("file_type") != "capa_excel" and d.metadata.get("file_type") != "excel"]
@@ -1066,7 +1096,7 @@ class DocumentEmbeddingGUI:
                         metadata=doc.metadata
                     )
                     nodes.append(node)
-                self.log(f"📊 Excel: {len(excel_docs)} satır direkt node olarak eklendi (chunking atlandı)")
+                self.log(f"📊 Excel: {len(excel_docs)} rows added directly as nodes (chunking skipped)")
             
             if other_docs:
                 node_parser = SimpleNodeParser.from_defaults(
@@ -1075,7 +1105,7 @@ class DocumentEmbeddingGUI:
                 )
                 other_nodes = node_parser.get_nodes_from_documents(other_docs)
                 nodes.extend(other_nodes)
-                self.log(f"📄 Diğer dosyalar: {len(other_nodes)} chunk oluşturuldu")
+                self.log(f"📄 Other files: {len(other_nodes)} chunks created")
             
             total_chunks = len(nodes)
             self.log(f"📦 Toplam {total_chunks} chunk/node hazır")
@@ -1085,10 +1115,10 @@ class DocumentEmbeddingGUI:
             embed_model = HuggingFaceEmbedding(
                 model_name=self.embed_model_path.get(),
             )
-            self.log("✅ Embedding model hazır")
+            self.log("✅ Embedding model ready")
             self.progress_var.set(50)
             
-            self.log("🗄️ ChromaDB ayarlanıyor...")
+            self.log("🗄️ Configuring ChromaDB...")
             base_chroma_dir = Path(self.chroma_dir.get())
             base_chroma_dir.mkdir(parents=True, exist_ok=True)
             
@@ -1103,7 +1133,7 @@ class DocumentEmbeddingGUI:
             run_chroma_dir = base_chroma_dir / f"{sanitized_model}-{timestamp}"
             run_chroma_dir.mkdir(parents=True, exist_ok=True)
             
-            self.log(f"📁 Yeni Chroma DB klasörü oluşturuldu: {run_chroma_dir}")
+            self.log(f"📁 New Chroma DB folder created: {run_chroma_dir}")
             
             chroma_client = chromadb.PersistentClient(path=str(run_chroma_dir))
             collection_name = self.generate_collection_name(self.doc_type.get(), timestamp)
@@ -1113,7 +1143,7 @@ class DocumentEmbeddingGUI:
             
             try:
                 chroma_client.delete_collection(collection_name)
-                self.log("🗑️ Mevcut koleksiyon temizlendi")
+                self.log("🗑️ Existing collection cleared")
             except Exception:
                 pass
                 
@@ -1124,7 +1154,7 @@ class DocumentEmbeddingGUI:
             self.log(f"📁 Collection: {collection_name}")
             self.progress_var.set(60)
             
-            self.log("⚙️ Index oluşturuluyor (batch processing)...")
+            self.log("⚙️ Building index (batch processing)...")
             
             batch_size = 50
             num_threads = 4
@@ -1132,6 +1162,9 @@ class DocumentEmbeddingGUI:
             self.log(f"📊 Batch processing: {batch_size} nodes/batch, {num_threads} threads")
             
             for i in range(0, len(nodes), batch_size):
+                if self._cancel_requested:
+                    self.log("⏹ Operation cancelled by user.")
+                    return
                 batch = nodes[i:i+batch_size]
                 batch_num = i // batch_size + 1
                 total_batches = (len(nodes) // batch_size) + 1
@@ -1149,6 +1182,12 @@ class DocumentEmbeddingGUI:
                 progress = 60 + (i / len(nodes)) * 20
                 self.progress_var.set(progress)
             
+            # Add nodes to docstore explicitly so BM25Retriever (which reads
+            # from storage_context.docstore) can index them. Without this,
+            # VectorStoreIndex only populates the vector store and BM25
+            # retrieval becomes unavailable downstream.
+            storage_context.docstore.add_documents(nodes)
+
             index = VectorStoreIndex(
                 nodes,
                 storage_context=storage_context,
@@ -1158,7 +1197,7 @@ class DocumentEmbeddingGUI:
             
             self.progress_var.set(80)
             
-            self.log("💾 Index kaydediliyor...")
+            self.log("💾 Saving index...")
             index.storage_context.persist(persist_dir=str(run_chroma_dir))
             
             self.progress_var.set(100)
@@ -1166,7 +1205,7 @@ class DocumentEmbeddingGUI:
             excel_file_count = sum(1 for p in valid_docs if Path(p).suffix.lower() in ['.xls', '.xlsx'])
             other_file_count = len(valid_docs) - excel_file_count
             
-            self.log("🎉 Embedding işlemi başarıyla tamamlandı!")
+            self.log("🎉 Embedding process completed successfully!")
             self.log(f"📌 ChromaDB (oluşturulan): {run_chroma_dir}")
             self.log(f"📌 Koleksiyon: {collection_name}")
             self.log(f"📌 Toplam dosya: {len(valid_docs)} ({excel_file_count} Excel, {other_file_count} diğer)")
@@ -1174,10 +1213,10 @@ class DocumentEmbeddingGUI:
             if excel_row_count > 0:
                 self.log(f"📊 Excel satırları: {excel_row_count} adet")
             
-            doc_type_text = "CAPA / NCR / 8D" if self.doc_type.get() == "capa" else "Standart Döküman"
+            doc_type_text = "CAPA / NCR / 8D" if self.doc_type.get() == "capa" else "Standard Document"
             success_msg = (
-                f"Embedding işlemi tamamlandı!\n\n"
-                f"📋 Doc Tipi: {doc_type_text}\n"
+                f"Embedding process completed!\n\n"
+                f"📋 Doc Type: {doc_type_text}\n"
                 f"📄 İşlenen dosya: {len(valid_docs)} adet\n"
             )
             if excel_file_count > 0:
@@ -1193,21 +1232,22 @@ class DocumentEmbeddingGUI:
                 f"⚡ Optimizasyonlar: Semantic Compression + Multi-threaded Embedding"
             )
             
-            self.root.after(0, lambda: messagebox.showinfo("Başarılı", success_msg))
+            self.root.after(0, lambda: messagebox.showinfo("Success", success_msg))
             
         except Exception as e:
-            error_msg = f"❌ Hata oluştu: {str(e)}"
+            error_msg = f"❌ Error: {str(e)}"
             self.log(error_msg)
             import traceback
             self.log(traceback.format_exc())
-            self.root.after(0, lambda: messagebox.showerror("Hata", error_msg))
+            self.root.after(0, lambda: messagebox.showerror("Error", error_msg))
             
         finally:
             self.is_processing = False
             self.root.after(0, self.reset_process_button)
             
     def reset_process_button(self):
-        self.process_button.config(text="🚀 Embedding Başlat", state=tk.NORMAL)
+        self.process_button.config(text="🚀 Start Embedding", state=tk.NORMAL)
+        self.cancel_button.config(state=tk.DISABLED)
         self.progress_var.set(0)
 
 

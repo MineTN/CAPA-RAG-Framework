@@ -1,0 +1,407 @@
+{
+  "metadata": {
+    "n_records": 1000,
+    "n_clusters": 35,
+    "n_cluster_members": 143,
+    "seed": 42,
+    "noise": "medium",
+    "category_labels": [
+      "Calibration Failure",
+      "Dimensional Non-conformance",
+      "Contamination",
+      "Material Defect",
+      "Process Parameter Deviation"
+    ],
+    "schema_version": 1
+  },
+  "clusters": [
+    {
+      "cluster_id": "CLUSTER-001",
+      "type": "shared_root_cause",
+      "description": "Hidden shared root cause 'missed_calibration_interval' surfaces as divergent failure modes across departments.",
+      "members": [
+        "CAPA-NEW-0001",
+        "CAPA-NEW-0002",
+        "CAPA-NEW-0003",
+        "CAPA-NEW-0004"
+      ]
+    },
+    {
+      "cluster_id": "CLUSTER-002",
+      "type": "shared_symptom_diverse_cause",
+      "description": "Shared symptom 'particulate' arises from divergent root causes \u2014 tests cause-disambiguation.",
+      "members": [
+        "CAPA-NEW-0005",
+        "CAPA-NEW-0006",
+        "CAPA-NEW-0007"
+      ]
+    },
+    {
+      "cluster_id": "CLUSTER-003",
+      "type": "recurring_pattern",
+      "description": "Same root cause 'environmental_drift' producing 'temperature_excursion' recurs across departments and time periods.",
+      "members": [
+        "CAPA-NEW-0008",
+        "CAPA-NEW-0009",
+        "CAPA-NEW-0010",
+        "CAPA-NEW-0011",
+        "CAPA-NEW-0012",
+        "CAPA-NEW-0013"
+      ]
+    },
+    {
+      "cluster_id": "CLUSTER-004",
+      "type": "shared_root_cause",
+      "description": "Hidden shared root cause 'torque_tool_drift' surfaces as divergent failure modes across departments.",
+      "members": [
+        "CAPA-NEW-0014",
+        "CAPA-NEW-0015",
+        "CAPA-NEW-0016",
+        "CAPA-NEW-0017",
+        "CAPA-NEW-0018",
+        "CAPA-NEW-0019"
+      ]
+    },
+    {
+      "cluster_id": "CLUSTER-005",
+      "type": "shared_symptom_diverse_cause",
+      "description": "Shared symptom 'fixture_dimensional' arises from divergent root causes \u2014 tests cause-disambiguation.",
+      "members": [
+        "CAPA-NEW-0020",
+        "CAPA-NEW-0021",
+        "CAPA-NEW-0022",
+        "CAPA-NEW-0023",
+        "CAPA-NEW-0024"
+      ]
+    },
+    {
+      "cluster_id": "CLUSTER-006",
+      "type": "recurring_pattern",
+      "description": "Same root cause 'supplier_lot_variation' producing 'raw_strength' recurs across departments and time periods.",
+      "members": [
+        "CAPA-NEW-0025",
+        "CAPA-NEW-0026",
+        "CAPA-NEW-0027",
+        "CAPA-NEW-0028",
+        "CAPA-NEW-0029"
+      ]
+    },
+    {
+      "cluster_id": "CLUSTER-007",
+      "type": "shared_root_cause",
+      "description": "Hidden shared root cause 'preventive_maintenance_skipped' surfaces as divergent failure modes across departments.",
+      "members": [
+        "CAPA-NEW-0030",
+        "CAPA-NEW-0031",
+        "CAPA-NEW-0032"
+      ]
+    },
+    {
+      "cluster_id": "CLUSTER-008",
+      "type": "shared_symptom_diverse_cause",
+      "description": "Shared symptom 'scale_drift' arises from divergent root causes \u2014 tests cause-disambiguation.",
+      "members": [
+        "CAPA-NEW-0033",
+        "CAPA-NEW-0034",
+        "CAPA-NEW-0035",
+        "CAPA-NEW-0036",
+        "CAPA-NEW-0037"
+      ]
+    },
+    {
+      "cluster_id": "CLUSTER-009",
+      "type": "recurring_pattern",
+      "description": "Same root cause 'supplier_lot_variation' producing 'supplier_lot' recurs across departments and time periods.",
+      "members": [
+        "CAPA-NEW-0038",
+        "CAPA-NEW-0039",
+        "CAPA-NEW-0040",
+        "CAPA-NEW-0041",
+        "CAPA-NEW-0042",
+        "CAPA-NEW-0043"
+      ]
+    },
+    {
+      "cluster_id": "CLUSTER-010",
+      "type": "shared_root_cause",
+      "description": "Hidden shared root cause 'training_gap' surfaces as divergent failure modes across departments.",
+      "members": [
+        "CAPA-NEW-0044",
+        "CAPA-NEW-0045",
+        "CAPA-NEW-0046",
+        "CAPA-NEW-0047"
+      ]
+    },
+    {
+      "cluster_id": "CLUSTER-011",
+      "type": "shared_symptom_diverse_cause",
+      "description": "Shared symptom 'supplier_lot' arises from divergent root causes \u2014 tests cause-disambiguation.",
+      "members": [
+        "CAPA-NEW-0048",
+        "CAPA-NEW-0049",
+        "CAPA-NEW-0050",
+        "CAPA-NEW-0051"
+      ]
+    },
+    {
+      "cluster_id": "CLUSTER-012",
+      "type": "recurring_pattern",
+      "description": "Same root cause 'operator_gowning_breach' producing 'microbial' recurs across departments and time periods.",
+      "members": [
+        "CAPA-NEW-0052",
+        "CAPA-NEW-0053",
+        "CAPA-NEW-0054",
+        "CAPA-NEW-0055"
+      ]
+    },
+    {
+      "cluster_id": "CLUSTER-013",
+      "type": "shared_root_cause",
+      "description": "Hidden shared root cause 'missed_calibration_interval' surfaces as divergent failure modes across departments.",
+      "members": [
+        "CAPA-NEW-0056",
+        "CAPA-NEW-0057",
+        "CAPA-NEW-0058"
+      ]
+    },
+    {
+      "cluster_id": "CLUSTER-014",
+      "type": "shared_symptom_diverse_cause",
+      "description": "Shared symptom 'scale_drift' arises from divergent root causes \u2014 tests cause-disambiguation.",
+      "members": [
+        "CAPA-NEW-0059",
+        "CAPA-NEW-0060",
+        "CAPA-NEW-0061"
+      ]
+    },
+    {
+      "cluster_id": "CLUSTER-015",
+      "type": "recurring_pattern",
+      "description": "Same root cause 'hvac_filter_breach' producing 'microbial' recurs across departments and time periods.",
+      "members": [
+        "CAPA-NEW-0062",
+        "CAPA-NEW-0063",
+        "CAPA-NEW-0064",
+        "CAPA-NEW-0065"
+      ]
+    },
+    {
+      "cluster_id": "CLUSTER-016",
+      "type": "shared_root_cause",
+      "description": "Hidden shared root cause 'sensor_uncertified' surfaces as divergent failure modes across departments.",
+      "members": [
+        "CAPA-NEW-0066",
+        "CAPA-NEW-0067",
+        "CAPA-NEW-0068",
+        "CAPA-NEW-0069"
+      ]
+    },
+    {
+      "cluster_id": "CLUSTER-017",
+      "type": "shared_symptom_diverse_cause",
+      "description": "Shared symptom 'gauge_drift' arises from divergent root causes \u2014 tests cause-disambiguation.",
+      "members": [
+        "CAPA-NEW-0070",
+        "CAPA-NEW-0071",
+        "CAPA-NEW-0072"
+      ]
+    },
+    {
+      "cluster_id": "CLUSTER-018",
+      "type": "recurring_pattern",
+      "description": "Same root cause 'sensor_uncertified' producing 'temperature_excursion' recurs across departments and time periods.",
+      "members": [
+        "CAPA-NEW-0073",
+        "CAPA-NEW-0074",
+        "CAPA-NEW-0075"
+      ]
+    },
+    {
+      "cluster_id": "CLUSTER-019",
+      "type": "shared_root_cause",
+      "description": "Hidden shared root cause 'supplier_lot_variation' surfaces as divergent failure modes across departments.",
+      "members": [
+        "CAPA-NEW-0076",
+        "CAPA-NEW-0077",
+        "CAPA-NEW-0078",
+        "CAPA-NEW-0079",
+        "CAPA-NEW-0080"
+      ]
+    },
+    {
+      "cluster_id": "CLUSTER-020",
+      "type": "shared_symptom_diverse_cause",
+      "description": "Shared symptom 'scale_drift' arises from divergent root causes \u2014 tests cause-disambiguation.",
+      "members": [
+        "CAPA-NEW-0081",
+        "CAPA-NEW-0082",
+        "CAPA-NEW-0083"
+      ]
+    },
+    {
+      "cluster_id": "CLUSTER-021",
+      "type": "recurring_pattern",
+      "description": "Same root cause 'preventive_maintenance_skipped' producing 'cycle_time_drift' recurs across departments and time periods.",
+      "members": [
+        "CAPA-NEW-0084",
+        "CAPA-NEW-0085",
+        "CAPA-NEW-0086",
+        "CAPA-NEW-0087"
+      ]
+    },
+    {
+      "cluster_id": "CLUSTER-022",
+      "type": "shared_root_cause",
+      "description": "Hidden shared root cause 'hvac_filter_breach' surfaces as divergent failure modes across departments.",
+      "members": [
+        "CAPA-NEW-0088",
+        "CAPA-NEW-0089",
+        "CAPA-NEW-0090"
+      ]
+    },
+    {
+      "cluster_id": "CLUSTER-023",
+      "type": "shared_symptom_diverse_cause",
+      "description": "Shared symptom 'particulate' arises from divergent root causes \u2014 tests cause-disambiguation.",
+      "members": [
+        "CAPA-NEW-0091",
+        "CAPA-NEW-0092",
+        "CAPA-NEW-0093"
+      ]
+    },
+    {
+      "cluster_id": "CLUSTER-024",
+      "type": "recurring_pattern",
+      "description": "Same root cause 'tooling_wear_endoflife' producing 'tooling_dimensional' recurs across departments and time periods.",
+      "members": [
+        "CAPA-NEW-0094",
+        "CAPA-NEW-0095",
+        "CAPA-NEW-0096",
+        "CAPA-NEW-0097"
+      ]
+    },
+    {
+      "cluster_id": "CLUSTER-025",
+      "type": "shared_root_cause",
+      "description": "Hidden shared root cause 'sensor_uncertified' surfaces as divergent failure modes across departments.",
+      "members": [
+        "CAPA-NEW-0098",
+        "CAPA-NEW-0099",
+        "CAPA-NEW-0100",
+        "CAPA-NEW-0101",
+        "CAPA-NEW-0102"
+      ]
+    },
+    {
+      "cluster_id": "CLUSTER-026",
+      "type": "shared_symptom_diverse_cause",
+      "description": "Shared symptom 'temperature_excursion' arises from divergent root causes \u2014 tests cause-disambiguation.",
+      "members": [
+        "CAPA-NEW-0103",
+        "CAPA-NEW-0104",
+        "CAPA-NEW-0105",
+        "CAPA-NEW-0106"
+      ]
+    },
+    {
+      "cluster_id": "CLUSTER-027",
+      "type": "recurring_pattern",
+      "description": "Same root cause 'environmental_drift' producing 'scale_drift' recurs across departments and time periods.",
+      "members": [
+        "CAPA-NEW-0107",
+        "CAPA-NEW-0108",
+        "CAPA-NEW-0109",
+        "CAPA-NEW-0110"
+      ]
+    },
+    {
+      "cluster_id": "CLUSTER-028",
+      "type": "shared_root_cause",
+      "description": "Hidden shared root cause 'setpoint_misconfiguration' surfaces as divergent failure modes across departments.",
+      "members": [
+        "CAPA-NEW-0111",
+        "CAPA-NEW-0112",
+        "CAPA-NEW-0113",
+        "CAPA-NEW-0114"
+      ]
+    },
+    {
+      "cluster_id": "CLUSTER-029",
+      "type": "shared_symptom_diverse_cause",
+      "description": "Shared symptom 'bore_dimensional' arises from divergent root causes \u2014 tests cause-disambiguation.",
+      "members": [
+        "CAPA-NEW-0115",
+        "CAPA-NEW-0116",
+        "CAPA-NEW-0117"
+      ]
+    },
+    {
+      "cluster_id": "CLUSTER-030",
+      "type": "recurring_pattern",
+      "description": "Same root cause 'missed_calibration_interval' producing 'gauge_drift' recurs across departments and time periods.",
+      "members": [
+        "CAPA-NEW-0118",
+        "CAPA-NEW-0119",
+        "CAPA-NEW-0120",
+        "CAPA-NEW-0121"
+      ]
+    },
+    {
+      "cluster_id": "CLUSTER-031",
+      "type": "shared_root_cause",
+      "description": "Hidden shared root cause 'sensor_uncertified' surfaces as divergent failure modes across departments.",
+      "members": [
+        "CAPA-NEW-0122",
+        "CAPA-NEW-0123",
+        "CAPA-NEW-0124",
+        "CAPA-NEW-0125"
+      ]
+    },
+    {
+      "cluster_id": "CLUSTER-032",
+      "type": "shared_symptom_diverse_cause",
+      "description": "Shared symptom 'temperature_excursion' arises from divergent root causes \u2014 tests cause-disambiguation.",
+      "members": [
+        "CAPA-NEW-0126",
+        "CAPA-NEW-0127",
+        "CAPA-NEW-0128",
+        "CAPA-NEW-0129",
+        "CAPA-NEW-0130",
+        "CAPA-NEW-0131"
+      ]
+    },
+    {
+      "cluster_id": "CLUSTER-033",
+      "type": "recurring_pattern",
+      "description": "Same root cause 'training_gap' producing 'foreign_matter' recurs across departments and time periods.",
+      "members": [
+        "CAPA-NEW-0132",
+        "CAPA-NEW-0133",
+        "CAPA-NEW-0134",
+        "CAPA-NEW-0135"
+      ]
+    },
+    {
+      "cluster_id": "CLUSTER-034",
+      "type": "shared_root_cause",
+      "description": "Hidden shared root cause 'sensor_uncertified' surfaces as divergent failure modes across departments.",
+      "members": [
+        "CAPA-NEW-0136",
+        "CAPA-NEW-0137",
+        "CAPA-NEW-0138",
+        "CAPA-NEW-0139"
+      ]
+    },
+    {
+      "cluster_id": "CLUSTER-035",
+      "type": "shared_symptom_diverse_cause",
+      "description": "Shared symptom 'fixture_dimensional' arises from divergent root causes \u2014 tests cause-disambiguation.",
+      "members": [
+        "CAPA-NEW-0140",
+        "CAPA-NEW-0141",
+        "CAPA-NEW-0142",
+        "CAPA-NEW-0143"
+      ]
+    }
+  ]
+}

@@ -39,7 +39,21 @@ class CapaConfigGenerator:
     """GUI tool for generating CAPA configuration JSON from Excel headers."""
 
     MAX_REQUIRED_FIELDS = 24
-    MAX_VECTOR_FIELDS = 3
+    MAX_VECTOR_FIELDS = 4
+
+    # English display labels → English JSON values.
+    # The JSON output uses the right-hand values so that the Embed and Query
+    # modules (which check `type == "integer"` etc.) keep working unchanged.
+    TYPE_LABEL_TO_VALUE = {
+        "Short Text":    "string",
+        "Long Text":     "text",
+        "Integer":       "integer",
+        "Decimal":       "float",
+        "Percent":       "percent",
+        "Date":          "date",
+        "List / JSON":   "json",
+    }
+    DEFAULT_TYPE_LABEL = "Short Text"
 
     def __init__(self, root):
         self.root = root
@@ -65,18 +79,18 @@ class CapaConfigGenerator:
         top_frame.pack(fill=tk.X)
 
         tk.Label(
-            top_frame, text="📂 Excel / CSV Dosyası:",
+            top_frame, text="📂 Excel / CSV File:",
             bg=BG_MAIN, fg=FG_TEXT, font=("Arial", 10)
         ).pack(side=tk.LEFT, padx=(0, 8))
 
         self.file_label = tk.Label(
-            top_frame, text="Henüz dosya seçilmedi",
+            top_frame, text="No file selected",
             bg=BG_MAIN, fg=FG_GRAY, font=("Consolas", 10)
         )
         self.file_label.pack(side=tk.LEFT, padx=5, fill=tk.X, expand=True)
 
         tk.Button(
-            top_frame, text="📁 Dosya Seç",
+            top_frame, text="📁 Select File",
             command=self._load_excel,
             bg=COL_BLUE, fg=FG_TEXT,
             font=("Arial", 10, "bold"),
@@ -103,8 +117,8 @@ class CapaConfigGenerator:
 
         tk.Label(
             info_frame,
-            text="ℹ️  Kalite kayıtları (CAPA, NCR, 8D, sapma vb.) herhangi bir QMS veya ERP'den Excel'e aktarılabilir — "
-                 "bu araç, dışa aktarılan Excel dosyasıyla çalışır.",
+            text="ℹ️  Quality records (CAPA, NCR, 8D, deviation reports, etc.) can be exported from any QMS or ERP system "
+                 "to Excel — this tool works with the exported Excel file.",
             bg=BG_FRAME, fg=COL_CYAN, font=("Arial", 9)
         ).pack(side=tk.LEFT, padx=30)
 
@@ -113,12 +127,12 @@ class CapaConfigGenerator:
         header_bg.pack(fill=tk.X)
 
         col_labels = [
-            ("Excel Kolonu", 26),
-            ("DB Alanı", 20),
+            ("Excel Column", 26),
+            ("DB Field", 20),
             ("Tip", 15),
-            ("Zorunlu", 10),
-            ("Vektör", 10),
-            ("Açıklama", 32),
+            ("Required", 10),
+            ("Vector", 10),
+            ("Description", 32),
         ]
         for i, (text, width) in enumerate(col_labels):
             tk.Label(
@@ -159,9 +173,9 @@ class CapaConfigGenerator:
         bottom_frame.pack(fill=tk.X, side=tk.BOTTOM)
 
         for text, cmd, color in [
-            ("💾 JSON Oluştur", self._generate_json, COL_GREEN),
-            ("👁️ Önizle",       self._preview_json,  COL_BLUE),
-            ("🗑️ Temizle",      self._clear_all,      COL_RED),
+            ("💾 Generate JSON", self._generate_json, COL_GREEN),
+            ("👁️ Preview",       self._preview_json,  COL_BLUE),
+            ("🗑️ Clear",      self._clear_all,      COL_RED),
         ]:
             tk.Button(
                 bottom_frame, text=text, command=cmd,
@@ -186,11 +200,11 @@ class CapaConfigGenerator:
     def _load_excel(self):
         """Open file dialog and read column headers from Excel."""
         file_path = filedialog.askopenfilename(
-            title="Excel / CSV Dosyası Seçin",
+            title="Select Excel / CSV File",
             filetypes=[
-                ("Excel dosyaları", "*.xlsx *.xls"),
-                ("CSV dosyaları", "*.csv"),
-                ("Tüm dosyalar", "*.*"),
+                ("Excel files", "*.xlsx *.xls"),
+                ("CSV files", "*.csv"),
+                ("All files", "*.*"),
             ],
         )
         if not file_path:
@@ -210,11 +224,11 @@ class CapaConfigGenerator:
                 text=Path(file_path).name, fg=FG_TEXT
             )
             self._create_field_inputs()
-            self._log(f"✅ {len(self.headers)} kolon başlığı yüklendi: {Path(file_path).name}")
+            self._log(f"✅ {len(self.headers)} column headers loaded: {Path(file_path).name}")
             self._update_limits_display()
 
         except Exception as e:
-            messagebox.showerror("Hata", f"Dosya okunamadı:\n{str(e)}")
+            messagebox.showerror("Error", f"Could not read file:\n{str(e)}")
 
     # ──────────────────────────────────────────────────────────────────────────
     # Field input rows
@@ -246,11 +260,12 @@ class CapaConfigGenerator:
             db_entry.insert(0, db_field)
             db_entry.grid(row=0, column=1, padx=5, sticky="w")
 
-            # Column 2 – Type dropdown
-            type_var = tk.StringVar(value="string")
+            # Column 2 – Type dropdown (display labels stored as the keys of
+            # TYPE_LABEL_TO_VALUE; the JSON output is the right-hand value).
+            type_var = tk.StringVar(value=self.DEFAULT_TYPE_LABEL)
             type_combo = ttk.Combobox(
-                frame, textvariable=type_var, width=13,
-                values=["string", "text", "integer", "float", "date", "json"],
+                frame, textvariable=type_var, width=15,
+                values=list(self.TYPE_LABEL_TO_VALUE.keys()),
                 state="readonly"
             )
             type_combo.grid(row=0, column=2, padx=20, sticky="w")
@@ -281,7 +296,7 @@ class CapaConfigGenerator:
 
             # Column 5 – Description
             desc_entry = tk.Entry(frame, width=32, bg=BG_ENTRY, fg=FG_GRAY, insertbackground=FG_TEXT, font=("Consolas", 9))
-            desc_entry.insert(0, f"{header} alanının açıklaması")
+            desc_entry.insert(0, f"{header} field description")
             desc_entry.grid(row=0, column=5, padx=5, sticky="w")
 
             self.field_configs[header] = {
@@ -302,8 +317,8 @@ class CapaConfigGenerator:
     def _check_required_limit(self, current_var):
         if self._count_checked("required") > self.MAX_REQUIRED_FIELDS:
             messagebox.showwarning(
-                "Limit Aşıldı",
-                f"En fazla {self.MAX_REQUIRED_FIELDS} alan zorunlu işaretlenebilir."
+                "Limit Exceeded",
+                f"At most {self.MAX_REQUIRED_FIELDS} fields can be marked as required."
             )
             current_var.set(False)
         self._update_limits_display()
@@ -311,8 +326,8 @@ class CapaConfigGenerator:
     def _check_vector_limit(self, current_var):
         if self._count_checked("vector") > self.MAX_VECTOR_FIELDS:
             messagebox.showwarning(
-                "Limit Aşıldı",
-                f"En fazla {self.MAX_VECTOR_FIELDS} alan vektör hedefi olabilir."
+                "Limit Exceeded",
+                f"At most {self.MAX_VECTOR_FIELDS} fields can be set as vector targets."
             )
             current_var.set(False)
         self._update_limits_display()
@@ -343,7 +358,8 @@ class CapaConfigGenerator:
 
         for excel_col, widgets in self.field_configs.items():
             db_field    = widgets["db_field"].get()
-            field_type  = widgets["type"].get()
+            type_label  = widgets["type"].get()
+            field_type  = self.TYPE_LABEL_TO_VALUE.get(type_label, "string")
             required    = widgets["required"].get()
             is_vector   = widgets["vector"].get()
             description = widgets["description"].get()
@@ -377,14 +393,14 @@ class CapaConfigGenerator:
 
     def _generate_json(self):
         if not self.field_configs:
-            messagebox.showwarning("Uyarı", "Önce bir Excel dosyası yükleyin.")
+            messagebox.showwarning("Warning", "Please load an Excel file first.")
             return
 
         output = self._build_config_dict()
 
         save_path = filedialog.asksaveasfilename(
             defaultextension=".json",
-            filetypes=[("JSON dosyaları", "*.json"), ("Tüm dosyalar", "*.*")],
+            filetypes=[("JSON files", "*.json"), ("All files", "*.*")],
             initialfile="capa_config.json",
         )
 
@@ -392,20 +408,20 @@ class CapaConfigGenerator:
             try:
                 with open(save_path, "w", encoding="utf-8") as f:
                     json.dump(output, f, indent=2, ensure_ascii=False)
-                self._log(f"✅ Config kaydedildi: {save_path}")
-                messagebox.showinfo("Başarılı", f"Config dosyası kaydedildi:\n{save_path}")
+                self._log(f"✅ Config saved: {save_path}")
+                messagebox.showinfo("Success", f"Config file saved:\n{save_path}")
             except Exception as e:
-                messagebox.showerror("Hata", f"Dosya kaydedilemedi:\n{str(e)}")
+                messagebox.showerror("Error", f"Could not save file:\n{str(e)}")
 
     def _preview_json(self):
         if not self.field_configs:
-            messagebox.showwarning("Uyarı", "Önce bir Excel dosyası yükleyin.")
+            messagebox.showwarning("Warning", "Please load an Excel file first.")
             return
 
         output = self._build_config_dict()
 
         preview = tk.Toplevel(self.root)
-        preview.title("JSON Önizleme")
+        preview.title("JSON Preview")
         preview.geometry("750x620")
         preview.configure(bg=BG_MAIN)
 
@@ -419,21 +435,21 @@ class CapaConfigGenerator:
         txt.config(state=tk.DISABLED)
 
         tk.Button(
-            preview, text="Kapat", command=preview.destroy,
+            preview, text="Close", command=preview.destroy,
             bg=COL_RED, fg=FG_TEXT, font=("Arial", 10, "bold"),
             padx=10, pady=4, relief=tk.FLAT, cursor="hand2"
         ).pack(pady=6)
 
     def _clear_all(self):
-        if messagebox.askyesno("Onay", "Tüm alanları temizlemek istiyor musunuz?"):
+        if messagebox.askyesno("Confirm", "Clear all fields?"):
             self.excel_path = None
             self.headers = []
             self.field_configs = {}
-            self.file_label.config(text="Henüz dosya seçilmedi", fg=FG_GRAY)
+            self.file_label.config(text="No file selected", fg=FG_GRAY)
             for widget in self.scrollable_frame.winfo_children():
                 widget.destroy()
             self._update_limits_display()
-            self._log("🗑️ Tüm alanlar temizlendi.")
+            self._log("🗑️ All fields cleared.")
 
     def _log(self, message):
         ts = time.strftime("%H:%M:%S")
